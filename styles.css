@@ -152,6 +152,7 @@ footer small{margin-left:auto;font-size:10px;color:var(--ash);letter-spacing:.2e
 .artist h2{font-size:clamp(38px,4.8vw,64px);font-weight:200;letter-spacing:.32em;line-height:1.08;margin:26px 0 30px}
 .artist .photo{text-align:center}
 .artist .photo img{max-height:min(1300px,180vh);width:auto;height:auto}
+.artist .photo .photo-mobile{display:none}
 .bio{padding-top:clamp(0px,9vw,140px)}
 .bio .rule{margin:20px 0 34px}
 .bio p{font-size:19px;line-height:1.65;margin-bottom:28px;max-width:38ch}
@@ -228,10 +229,12 @@ footer small{margin-left:auto;font-size:10px;color:var(--ash);letter-spacing:.2e
   .detail{grid-template-columns:1fr}
   .artist{grid-template-columns:minmax(0,66fr) minmax(0,34fr);gap:12px}
   .artist-left{min-width:0;position:relative}
-  .artist h2{font-size:clamp(16px,5vw,22px);letter-spacing:.08em;margin:8px 0 0;position:relative;z-index:2}
+  .artist h2{font-size:clamp(24px,8.5vw,32px);letter-spacing:.09em;margin:8px 0 0;position:relative;z-index:2}
   .artist-left .small ~ .rule{margin-top:8px!important}
-  .artist .photo{min-width:0;position:absolute;left:0;right:0;top:90px;z-index:1}
+  .artist .photo{min-width:0;position:absolute;left:0;right:0;top:124px;z-index:1}
   .artist .photo img{width:100%;max-height:none}
+  .artist .photo .photo-desktop{display:none}
+  .artist .photo .photo-mobile{display:block}
   .bio{min-width:0;padding-top:0;margin-right:calc(var(--pad) * -1 + 6px)}
   .bio .rule{margin:6px 0 10px}
   .bio p{font-size:11px;line-height:1.38;margin-bottom:8px;max-width:none}

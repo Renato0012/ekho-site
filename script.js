@@ -90,7 +90,14 @@ async function loadContent() {
 /* ---------- about / artist ---------- */
 function renderAbout() {
   $("#artist-name").innerHTML = esc(ABOUT.artist_name || "").replace(/\n/g, "<br>");
-  $("#artist-photo").innerHTML = stage(ABOUT.artist_photo, ABOUT.artist_name || "Portrait of the artist");
+  {
+    const alt = ABOUT.artist_name || "Portrait of the artist";
+    const mobileSrc = ABOUT.artist_photo_mobile || ABOUT.artist_photo;
+    $("#artist-photo").innerHTML = `<div class="stage">
+      <img class="photo-desktop" src="${esc(ABOUT.artist_photo)}" alt="${esc(alt)}" loading="lazy">
+      <img class="photo-mobile" src="${esc(mobileSrc)}" alt="${esc(alt)}" loading="lazy">
+    </div>`;
+  }
   $("#bio").innerHTML = nl2br(ABOUT.bio);
   $("#fact-location").textContent = ABOUT.based_in || "";
   $("#fact-medium").textContent = ABOUT.medium || "";
