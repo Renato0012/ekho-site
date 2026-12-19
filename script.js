@@ -59,7 +59,7 @@ function renderAbout() {
 
 function renderHomeIntro() {
   $("#philo-1").textContent = ABOUT.philosophy || "";
-  $("#philo-2").textContent = ABOUT.philosophy_2 || "";
+  $("#philo-2").innerHTML = nl2br(ABOUT.philosophy_2 || "");
   $("#intro-art").innerHTML = stage(ABOUT.intro_photo, ABOUT.artist_name || "Featured piece");
 
   const glimpse = ARTWORKS.slice(0, 4);

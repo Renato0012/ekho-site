@@ -24,8 +24,8 @@ collections:
         fields:
           - { label: "Artist name", name: "artist_name", widget: "string", hint: "Shown large on the About page. Press Enter/Return for a line break, e.g. a first and last line." }
           - { label: "Home page tagline", name: "tagline", widget: "string", hint: "The short line on the very first screen of the site." }
-          - { label: "Welcome text — first line", name: "philosophy", widget: "text", hint: "The italic line on the home page, under the EKHO heading." }
-          - { label: "Welcome text — second line", name: "philosophy_2", widget: "text", hint: "The smaller line underneath the first." }
+          - { label: "Welcome text — opening line", name: "philosophy", widget: "text", hint: "The large lead line on the About section, under the EKHO heading." }
+          - { label: "Welcome text — body", name: "philosophy_2", widget: "text", hint: "The paragraphs underneath the opening line. Leave a blank line between paragraphs to start a new one." }
           - { label: "Home page photo", name: "intro_photo", widget: "image", hint: "The large photo on the home page, next to the welcome text. Upload a cutout photo for the best look (see the artist guide)." }
           - { label: "About page portrait", name: "artist_photo", widget: "image", hint: "Your photo on the About page." }
           - { label: "Biography", name: "bio", widget: "text", hint: "Leave a blank line between paragraphs to start a new one." }

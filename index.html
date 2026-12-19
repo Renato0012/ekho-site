@@ -12,6 +12,37 @@
 </head>
 <body>
 
+<!-- TEMPORARY SITE GATE — delete this whole block (only this block) when ready to launch publicly -->
+<div id="site-gate" style="position:fixed;inset:0;z-index:9999;background:#000;color:#efe7dc;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;font-family:'Jost',sans-serif;text-align:center;padding:24px">
+  <div style="font-size:14px;letter-spacing:.5em;text-transform:uppercase;opacity:.85">EKHO</div>
+  <div style="font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:rgba(239,231,220,.55)">Site under construction</div>
+  <form id="site-gate-form" style="display:flex;gap:10px;margin-top:10px">
+    <input id="site-gate-input" type="password" inputmode="numeric" placeholder="Access code" autocomplete="off" style="background:transparent;border:1px solid rgba(239,231,220,.4);color:#efe7dc;padding:12px 16px;font-size:14px;letter-spacing:.1em;outline:none;font-family:inherit">
+    <button type="submit" style="background:transparent;border:1px solid rgba(239,231,220,.6);color:#efe7dc;padding:12px 20px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;font-family:inherit">Enter</button>
+  </form>
+  <div id="site-gate-error" style="font-size:12px;color:#c0564a;visibility:hidden">Incorrect code</div>
+</div>
+<script>
+(function(){
+  var CODE = "2345";
+  var gate = document.getElementById("site-gate");
+  if (sessionStorage.getItem("ekho-gate-ok") === "1") { gate.remove(); }
+  else {
+    document.getElementById("site-gate-form").addEventListener("submit", function(e){
+      e.preventDefault();
+      var val = document.getElementById("site-gate-input").value.trim();
+      if (val === CODE) {
+        sessionStorage.setItem("ekho-gate-ok", "1");
+        gate.remove();
+      } else {
+        document.getElementById("site-gate-error").style.visibility = "visible";
+      }
+    });
+  }
+})();
+</script>
+<!-- END TEMPORARY SITE GATE -->
+
 <!-- Hidden static form so Netlify's build-time form detection picks it up -->
 <form name="inquiry" data-netlify="true" netlify-honeypot="company" hidden>
   <input type="text" name="name">
@@ -50,7 +81,7 @@
       <span class="rule"></span>
       <h2>EKHO</h2>
       <p class="philo" id="philo-1"></p>
-      <p class="philo-2" id="philo-2"></p>
+      <div class="philo-2" id="philo-2"></div>
       <a class="cta" href="#artist" data-go="artist">Meet the artist
         <svg viewBox="0 0 22 10" fill="none" stroke="currentColor"><path d="M0 5h20M16 1l4 4-4 4"/></svg></a>
     </div>
