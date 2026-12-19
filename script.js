@@ -310,6 +310,7 @@ function spy() {
   for (const id of ["intro", "works", "shows", "contact"]) {
     const el = document.getElementById(id);
     if (!el) continue;
+    if (el.classList.contains("sheet") && !el.classList.contains("open")) continue;
     const r = el.getBoundingClientRect();
     if (r.top < y && r.bottom > y) act = id;
   }
@@ -712,3 +713,33 @@ loadContent().catch(err => {
   console.error(err);
   $("#main").insertAdjacentHTML("afterbegin", `<p style="padding:140px var(--pad) 0;color:#ff4d12">Couldn't load site content. Check that /content/*.json exist.</p>`);
 });
+
+/* ---------- glimpse row: grows in as it scrolls into view, capped at full size ---------- */
+(() => {
+  const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  if (reduce) return;
+  const MIN_SCALE = 0.8;
+  let items = [], ticking = false;
+  function refresh() { items = [...document.querySelectorAll(".glimpse-row button")]; }
+  function update() {
+    const vh = innerHeight;
+    const start = vh, end = vh * 0.55;
+    for (const el of items) {
+      const r = el.getBoundingClientRect();
+      const center = r.top + r.height / 2;
+      let p = (start - center) / (start - end);
+      p = Math.max(0, Math.min(1, p));
+      el.style.setProperty("--grow-scale", MIN_SCALE + p * (1 - MIN_SCALE));
+    }
+  }
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { update(); ticking = false; });
+  }
+  new MutationObserver(() => { refresh(); update(); }).observe($("#glimpse"), { childList: true });
+  refresh();
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", onScroll);
+  update();
+})();
