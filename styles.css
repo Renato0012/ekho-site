@@ -70,7 +70,7 @@ a{color:inherit;text-decoration:none}
 .glimpse-row button:hover{transform:translateY(-8px)}
 .glimpse-row img{height:24svh;width:auto;max-width:100%;margin:0 auto}
 .ai-note{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ash);opacity:.6;margin-top:10px}
-.glimpse-foot{display:flex;justify-content:flex-end;align-items:center;margin-top:clamp(100px,12vw,180px)}
+.glimpse-foot{display:flex;justify-content:flex-end;align-items:center;margin-top:clamp(20px,3vw,36px)}
 .glimpse-foot .count{display:flex;align-items:center;gap:18px;font-size:11px;letter-spacing:.3em}
 .glimpse-foot .count i{display:block;width:80px;height:1px;background:var(--line)}
 
