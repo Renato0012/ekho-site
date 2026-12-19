@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EKHO — Brandon Gonzalez</title>
+<meta name="description" content="EKHO — sculpture from reclaimed wood by Brandon Gonzalez, made in Miami.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Hidden static form so Netlify's build-time form detection picks it up -->
+<form name="inquiry" data-netlify="true" netlify-honeypot="company" hidden>
+  <input type="text" name="name">
+  <input type="email" name="email">
+  <input type="text" name="subject">
+  <textarea name="message"></textarea>
+  <input type="text" name="company">
+</form>
+
+<nav class="nav" aria-label="Main">
+  <button class="mark" data-go="home" aria-label="EKHO, back to top">EKHO</button>
+  <ul>
+    <li><button data-go="works">Works</button></li>
+    <li><button data-go="artist">About</button></li>
+    <li><button data-go="shows">Shows</button></li>
+    <li><button data-go="contact">Contact<span class="dot"></span></button></li>
+  </ul>
+</nav>
+
+<main id="main">
+  <!-- 1 · HOME -->
+  <section id="home" aria-label="EKHO">
+    <canvas id="flutes" aria-hidden="true"></canvas>
+    <div class="glass"></div>
+    <div class="vignette"></div>
+    <div class="home-word"><h1>EKHO</h1></div>
+    <div class="home-foot">
+      <p id="home-tagline"></p>
+    </div>
+  </section>
+
+  <!-- 2 · INTRO -->
+  <section id="intro">
+    <div class="intro-copy">
+      <div class="crumbs small"><span>Art</span><span>Sculpture</span><span>Reclaimed wood</span></div>
+      <span class="rule"></span>
+      <h2>EKHO</h2>
+      <p class="philo" id="philo-1"></p>
+      <p class="philo-2" id="philo-2"></p>
+      <a class="cta" href="#artist" data-go="artist">Meet the artist
+        <svg viewBox="0 0 22 10" fill="none" stroke="currentColor"><path d="M0 5h20M16 1l4 4-4 4"/></svg></a>
+    </div>
+    <div class="intro-art" id="intro-art"></div>
+    <div class="glimpse">
+      <div class="glimpse-row" id="glimpse"></div>
+      <div class="glimpse-foot">
+        <button class="cta" style="margin:0" data-go="works">View all pieces
+          <svg viewBox="0 0 22 10" fill="none" stroke="currentColor"><path d="M0 5h20M16 1l4 4-4 4"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · SHOWS + CONTACT -->
+  <section id="shows" class="page">
+    <div class="head">
+      <div><span class="small">Exhibitions</span><span class="rule"></span><h2>Shows</h2></div>
+      <p id="shows-intro"></p>
+    </div>
+    <div id="upcoming-wrap"></div>
+    <div class="sub" id="past-wrap" hidden><span class="small">Past shows</span><span class="rule"></span></div>
+    <div class="past" id="past"></div>
+
+    <div id="contact">
+      <div>
+        <span class="small">Contact</span><span class="rule" style="margin-top:18px"></span>
+        <h2>Get in touch</h2>
+        <p class="lede" id="contact-intro"></p>
+        <ul class="ways" id="contact-ways"></ul>
+      </div>
+      <form id="form" name="inquiry" method="POST" data-netlify="true" netlify-honeypot="company" novalidate>
+        <input type="hidden" name="form-name" value="inquiry">
+        <p hidden><label>Don't fill this out: <input name="company"></label></p>
+        <label>Name<input name="name" autocomplete="name" required></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+        <label>Subject<input type="text" name="subject"></label>
+        <label>Message<textarea name="message" required></textarea></label>
+        <button class="send" type="submit">Send inquiry</button>
+        <p class="formnote" id="formnote" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+  <footer>
+    <span class="mark">EKHO</span><i></i><span>A continuum</span>
+    <small id="footer-year"></small>
+  </footer>
+</main>
+
+<!-- 4 · WORKS -->
+<div class="sheet" id="works" role="dialog" aria-modal="true" aria-label="Works">
+  <div class="inner">
+    <a class="back" href="#"><svg viewBox="0 0 22 10" fill="none" stroke="currentColor"><path d="M22 5H2M6 1L2 5l4 4"/></svg>Back</a>
+    <div class="head">
+      <div><span class="small">Works</span><span class="rule"></span><h2>Collection</h2></div>
+      <div class="head-copy">
+        <p id="works-intro"></p>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="works-foot">
+      <div class="count"><span id="works-count"></span><i></i></div>
+      <button class="cta" style="margin:0" data-go="work-1">Explore a piece
+        <svg viewBox="0 0 22 10" fill="none" stroke="currentColor"><path d="M0 5h20M16 1l4 4-4 4"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<!-- 3 · MEET THE ARTIST -->
+<div class="sheet" id="artist" role="dialog" aria-modal="true" aria-label="Meet the artist">
+  <div class="inner">
+    <a class="back" href="#"><svg viewBox="0 0 22 10" fill="none" stroke="currentColor"><path d="M22 5H2M6 1L2 5l4 4"/></svg>Back</a>
+    <div class="artist">
+      <div class="artist-left">
+        <span class="small">Meet the artist</span><span class="rule" style="margin-top:22px"></span>
+        <h2 id="artist-name"></h2>
+        <div class="photo" id="artist-photo"></div>
+      </div>
+      <div class="bio">
+        <span class="small">Biography</span><span class="rule"></span>
+        <div id="bio"></div>
+        <div class="facts">
+          <div><b>BASED IN</b><span id="fact-location"></span></div>
+          <div><b>MEDIUM</b><span id="fact-medium"></span></div>
+          <div><b>EMAIL</b><span id="fact-email"></span></div>
+          <div><b>INSTAGRAM</b><span id="fact-instagram"></span></div>
+        </div>
+        <div class="sig"><span class="mark">EKHO</span><i></i><span>A continuum</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 5 · PIECE DETAIL -->
+<div class="sheet" id="work" role="dialog" aria-modal="true" aria-label="Piece details">
+  <div class="inner">
+    <a class="back" href="#" data-after="works"><svg viewBox="0 0 22 10" fill="none" stroke="currentColor"><path d="M22 5H2M6 1L2 5l4 4"/></svg>All works</a>
+    <div class="detail" id="detail">
+      <div class="hero" id="d-hero"></div>
+      <div class="txt">
+        <span class="idx" id="d-idx"></span>
+        <h2 id="d-title"></h2>
+        <span class="rule"></span>
+        <dl class="specs">
+          <dt>Dimensions</dt><dd id="d-dim"></dd>
+          <dt>Materials</dt><dd id="d-mat"></dd>
+          <dt>Year</dt><dd id="d-year"></dd>
+        </dl>
+        <h3>Meaning</h3>
+        <p class="meaning" id="d-mean"></p>
+        <a class="btn-o inquire" href="#" id="d-ask">Ask about this piece</a>
+      </div>
+    </div>
+    <figure class="room" id="d-room" hidden>
+      <div id="d-room-photo"></div>
+      <figcaption id="d-room-caption"></figcaption>
+    </figure>
+    <nav class="pager" aria-label="Pieces">
+      <button id="prev"><svg viewBox="0 0 22 10" fill="none" stroke="currentColor"><path d="M22 5H2M6 1L2 5l4 4"/></svg>Previous work</button>
+      <button aria-label="All works" data-after="works" class="gridbtn"><span class="gridicon"><i></i><i></i><i></i><i></i></span></button>
+      <button id="next">Next work<svg viewBox="0 0 22 10" fill="none" stroke="currentColor"><path d="M0 5h20M16 1l4 4-4 4"/></svg></button>
+    </nav>
+  </div>
+</div>
+
+<!-- 6 · SHOW DETAIL -->
+<div class="sheet" id="show" role="dialog" aria-modal="true" aria-label="Show details">
+  <div class="inner">
+    <a class="back" href="#" data-after="shows"><svg viewBox="0 0 22 10" fill="none" stroke="currentColor"><path d="M22 5H2M6 1L2 5l4 4"/></svg>All shows</a>
+    <div class="detail">
+      <div class="hero" id="s-hero"></div>
+      <div class="txt">
+        <span class="idx" id="s-status"></span>
+        <h2 id="s-title"></h2>
+        <span class="rule"></span>
+        <dl class="specs">
+          <dt>Type</dt><dd id="s-type"></dd>
+          <dt>Dates</dt><dd id="s-dates"></dd>
+          <dt id="s-venue-label">Venue</dt><dd id="s-venue"></dd>
+          <dt>City</dt><dd id="s-city"></dd>
+        </dl>
+        <h3>About this show</h3>
+        <p class="meaning" id="s-mean"></p>
+        <a class="btn-o inquire" href="#" id="s-ask">Ask about this show</a>
+      </div>
+    </div>
+    <div class="grid" id="s-gallery"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

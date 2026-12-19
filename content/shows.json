@@ -1,0 +1,56 @@
+{
+  "items": [
+    {
+      "title": "Continuum",
+      "status": "Upcoming",
+      "type": "Solo exhibition",
+      "dates": "Mar 14 \u2013 Apr 27, 2025",
+      "venue": "The Moore Gallery",
+      "city": "Miami, FL",
+      "photo": "/images/uploads/show-feature-continuum.jpg",
+      "link": "",
+      "hidden": false,
+      "description": "A solo presentation of the full Continuum series to date, staged together for the first time. The work traces one continuous idea through eight pieces, from the first wave carved in blue to the most recent column of hand-cut facets.",
+      "gallery": []
+    },
+    {
+      "title": "Material Echoes",
+      "status": "Past",
+      "type": "Group exhibition",
+      "dates": "Oct 5 \u2013 Nov 18, 2024",
+      "venue": "",
+      "city": "Miami, FL",
+      "photo": "/images/uploads/show-material-echoes.jpg",
+      "link": "",
+      "hidden": false,
+      "description": "A group exhibition exploring how sculptors return to discarded material and give it a second form. EKHO showed alongside three other Miami-based artists working in reclaimed wood, metal, and textile.",
+      "gallery": []
+    },
+    {
+      "title": "Form + Remnant",
+      "status": "Past",
+      "type": "Group exhibition",
+      "dates": "Jun 7 \u2013 Jul 21, 2024",
+      "venue": "",
+      "city": "Wynwood, FL",
+      "photo": "/images/uploads/show-form-remnant.jpg",
+      "link": "",
+      "hidden": false,
+      "description": "A Wynwood pop-up pairing sculptural work with the raw material it came from \u2014 offcuts, scraps, and the in-progress pieces usually left in the studio.",
+      "gallery": []
+    },
+    {
+      "title": "Reclaimed",
+      "status": "Past",
+      "type": "Pop-up exhibition",
+      "dates": "Feb 2 \u2013 Feb 28, 2024",
+      "venue": "",
+      "city": "Miami, FL",
+      "photo": "/images/uploads/show-reclaimed.jpg",
+      "link": "",
+      "hidden": false,
+      "description": "A one-night pop-up built around a single theme: what gets thrown away, and what it can become. EKHO's earliest pieces in the Continuum series were shown here for the first time.",
+      "gallery": []
+    }
+  ]
+}

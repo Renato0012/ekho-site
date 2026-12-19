@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100">
+  <rect width="900" height="1100" fill="#0a0a0a"/>
+  <rect x="225" y="220" width="450" height="660" fill="#1a1a1a" opacity="0.85"/>
+  <text x="50%" y="94%" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#9a8f84" text-anchor="middle" letter-spacing="2">PLACEHOLDER — ARTWORK 11</text>
+</svg>

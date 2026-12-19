@@ -1,0 +1,99 @@
+backend:
+  name: git-gateway
+  branch: main
+
+# Where uploaded photos are stored in the repo, and the URL path the
+# live site reads them back from.
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+
+site_url: https://ekhostudio.co
+display_url: https://ekhostudio.co
+logo_url: /images/uploads/portrait-studio.png
+
+locale: "en"
+
+collections:
+  - name: "about"
+    label: "About & Contact"
+    files:
+      - name: "about"
+        label: "About & Contact"
+        file: "content/about.json"
+        description: "Your name, photos, bio, and contact details — used across the whole site."
+        fields:
+          - { label: "Artist name", name: "artist_name", widget: "string", hint: "Shown large on the About page. Press Enter/Return for a line break, e.g. a first and last line." }
+          - { label: "Home page tagline", name: "tagline", widget: "string", hint: "The short line on the very first screen of the site." }
+          - { label: "Welcome text — first line", name: "philosophy", widget: "text", hint: "The italic line on the home page, under the EKHO heading." }
+          - { label: "Welcome text — second line", name: "philosophy_2", widget: "text", hint: "The smaller line underneath the first." }
+          - { label: "Home page photo", name: "intro_photo", widget: "image", hint: "The large photo on the home page, next to the welcome text. Upload a cutout photo for the best look (see the artist guide)." }
+          - { label: "About page portrait", name: "artist_photo", widget: "image", hint: "Your photo on the About page." }
+          - { label: "Biography", name: "bio", widget: "text", hint: "Leave a blank line between paragraphs to start a new one." }
+          - { label: "Based in", name: "based_in", widget: "string" }
+          - { label: "Medium", name: "medium", widget: "string", hint: "e.g. Reclaimed wood, spray paint, acrylic, lacquer" }
+          - { label: "Works page intro text", name: "works_intro", widget: "text" }
+          - { label: "Shows page intro text", name: "shows_intro", widget: "text" }
+          - { label: "Contact page intro text", name: "contact_intro", widget: "text" }
+          - { label: "Email", name: "email", widget: "string" }
+          - { label: "Phone (optional)", name: "phone", widget: "string", required: false }
+          - { label: "Instagram handle (optional)", name: "instagram", widget: "string", hint: "Include the @, e.g. @ekho.art", required: false }
+          - { label: "Location", name: "location", widget: "string", hint: "e.g. Miami, FL" }
+
+  - name: "artworks"
+    label: "Artworks"
+    files:
+      - name: "artworks"
+        label: "Artworks"
+        file: "content/artworks.json"
+        description: "Every piece in the collection. Drag to reorder — the order here is the order on the site."
+        fields:
+          - label: "Pieces"
+            name: "items"
+            widget: "list"
+            label_singular: "Piece"
+            summary: "{{title}}{{fields.hidden}}"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Photo", name: "photo", widget: "image", hint: "A cutout photo works best — see the artist guide for how to make one for free on an iPhone." }
+              - { label: "Dimensions", name: "dimensions", widget: "string", hint: "e.g. 24\" W × 4\" D × 36\" H" }
+              - { label: "Materials", name: "materials", widget: "string" }
+              - { label: "Year", name: "year", widget: "string" }
+              - { label: "Description", name: "description", widget: "text", hint: "What this piece is about. Shown on the piece's own page." }
+              - { label: "Room photo (optional)", name: "room_photo", widget: "image", required: false, hint: "Optional photo of the piece in a living space, shown at the bottom of the piece's page." }
+              - { label: "Room photo caption (optional)", name: "room_caption", widget: "string", required: false }
+              - { label: "Hide this piece", name: "hidden", widget: "boolean", default: false, hint: "Turn on to take this piece off the live site without deleting it." }
+
+  - name: "shows"
+    label: "Shows"
+    files:
+      - name: "shows"
+        label: "Shows"
+        file: "content/shows.json"
+        description: "Exhibitions, past and upcoming. Drag to reorder."
+        fields:
+          - label: "Shows"
+            name: "items"
+            widget: "list"
+            label_singular: "Show"
+            summary: "{{title}} — {{status}}{{fields.hidden}}"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - label: "Status"
+                name: "status"
+                widget: "select"
+                options: ["Upcoming", "On view now", "Past"]
+                hint: "Upcoming and On view now appear in the large featured block. Past shows appear in the grid below it."
+              - { label: "Type", name: "type", widget: "string", hint: "e.g. Solo exhibition, Group exhibition, Pop-up exhibition" }
+              - { label: "Dates", name: "dates", widget: "string", hint: "e.g. Mar 14 – Apr 27, 2025" }
+              - { label: "Venue (optional)", name: "venue", widget: "string", required: false }
+              - { label: "City", name: "city", widget: "string" }
+              - { label: "Photo", name: "photo", widget: "image" }
+              - { label: "About this show", name: "description", widget: "text", required: false, hint: "Shown on this show's own page." }
+              - label: "Gallery photos (optional)"
+                name: "gallery"
+                widget: "list"
+                required: false
+                hint: "More install/opening photos for this show's own page — as many as you'd like."
+                field: { label: "Photo", name: "image", widget: "image" }
+              - { label: "Link (optional)", name: "link", widget: "string", required: false, hint: "Link to the gallery's own event page, if there is one — if set, this is used instead of this show's own page." }
+              - { label: "Hide this show", name: "hidden", widget: "boolean", default: false, hint: "Turn on to take this show off the live site without deleting it." }
