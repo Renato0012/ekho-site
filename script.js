@@ -174,6 +174,9 @@ function showPiece(n, animate) {
   $("#d-dim").textContent = p.dimensions || "";
   $("#d-mat").textContent = p.materials || "";
   $("#d-year").textContent = p.year || "";
+  $("#d-price-label").hidden = !p.price;
+  $("#d-price").hidden = !p.price;
+  $("#d-price").textContent = p.price || "";
   $("#d-mean").textContent = p.description || "";
 
   const hasRoom = !!p.room_photo;

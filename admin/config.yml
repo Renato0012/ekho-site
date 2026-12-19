@@ -58,6 +58,7 @@ collections:
               - { label: "Dimensions", name: "dimensions", widget: "string", hint: "e.g. 24\" W × 4\" D × 36\" H" }
               - { label: "Materials", name: "materials", widget: "string" }
               - { label: "Year", name: "year", widget: "string" }
+              - { label: "Price (optional)", name: "price", widget: "string", required: false, hint: "e.g. $3,500. Leave blank to hide the price on the piece's page." }
               - { label: "Description", name: "description", widget: "text", hint: "What this piece is about. Shown on the piece's own page." }
               - { label: "Room photo (optional)", name: "room_photo", widget: "image", required: false, hint: "Optional photo of the piece in a living space, shown at the bottom of the piece's page." }
               - { label: "Room photo caption (optional)", name: "room_caption", widget: "string", required: false }
