@@ -1,13 +1,24 @@
 {
   "items": [
   {
+    "title": "Continuum IX",
+    "photo": "/images/uploads/artwork-amber-turquoise.jpg",
+    "dimensions": "",
+    "materials": "",
+    "year": "",
+    "description": "",
+    "room_photo": "/images/uploads/room-amber-turquoise.jpg",
+    "room_caption": "Continuum IX in a private residence",
+    "hidden": false
+  },
+  {
     "title": "Continuum VIII",
     "photo": "/images/uploads/artwork-red-framed.png",
     "dimensions": "24\" W × 4\" D × 24\" H",
     "materials": "Reclaimed wood, acrylic, lacquer",
     "year": "2025",
     "description": "Set inside its own aluminum frame, like a window onto something still moving. The surface folds the way fabric does under pressure.",
-    "room_photo": "/images/uploads/room-living-a.jpg",
+    "room_photo": "/images/uploads/room-red-framed.jpg",
     "room_caption": "Continuum VIII in a private residence",
     "hidden": false
   },
@@ -51,7 +62,7 @@
     "materials": "Reclaimed wood, acrylic, lacquer",
     "year": "2024",
     "description": "A single uncarved strip of walnut runs through an otherwise bone-white grid, left raw on purpose, a reminder of what the material looked like before.",
-    "room_photo": "/images/uploads/room-living-a.jpg",
+    "room_photo": "/images/uploads/room-bone-walnut.jpg",
     "room_caption": "Continuum IV in a private residence",
     "hidden": false
   },
@@ -62,7 +73,7 @@
     "materials": "Reclaimed wood, spray paint, lacquer",
     "year": "2024",
     "description": "Heat held in a column. Hand-carved facets in red, orange, and burnt gold, with a single raw edge left exposed at the top.",
-    "room_photo": "/images/uploads/room-living-b.jpg",
+    "room_photo": "/images/uploads/room-red-column.jpg",
     "room_caption": "Continuum III in a private residence",
     "hidden": false
   },
@@ -73,7 +84,7 @@
     "materials": "Reclaimed wood, acrylic, lacquer",
     "year": "2023",
     "description": "Dusk carved into a grid of twenty-four tiles. The second piece in the series, and the first to use color as current rather than surface.",
-    "room_photo": "/images/uploads/room-living-a.jpg",
+    "room_photo": "/images/uploads/room-purple-wave.jpg",
     "room_caption": "Continuum II in a private residence",
     "hidden": false
   },
@@ -84,7 +95,7 @@
     "materials": "Reclaimed wood, acrylic, lacquer",
     "year": "2023",
     "description": "The first piece in the Continuum series. Water remembered in wood, carved so the wave only reads when every tile is together.",
-    "room_photo": "/images/uploads/room-living-b.jpg",
+    "room_photo": "/images/uploads/room-blue-wave.jpg",
     "room_caption": "Continuum I in a private residence",
     "hidden": false
   },
