@@ -26,6 +26,9 @@
 (function(){
   var CODE = "2345";
   var gate = document.getElementById("site-gate");
+  // Let Netlify Identity invite/recovery/confirmation links through untouched,
+  // so Brandon can accept his CMS invite without needing the access code.
+  if (/(invite_token|recovery_token|confirmation_token|email_change_token)=/.test(location.hash)) { gate.remove(); return; }
   if (sessionStorage.getItem("ekho-gate-ok") === "1") { gate.remove(); }
   else {
     document.getElementById("site-gate-form").addEventListener("submit", function(e){
@@ -42,6 +45,20 @@
 })();
 </script>
 <!-- END TEMPORARY SITE GATE -->
+
+<!-- Netlify Identity widget: lets Brandon's invite/recovery email links (which
+     point at the site root) open the set-password dialog, then bounce him
+     into /admin/ to actually use the CMS. -->
+<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+<script>
+(function(){
+  if (!window.netlifyIdentity) return;
+  window.netlifyIdentity.on("init", function(user){
+    if (user) return;
+    window.netlifyIdentity.on("login", function(){ document.location.href = "/admin/"; });
+  });
+})();
+</script>
 
 <!-- Hidden static form so Netlify's build-time form detection picks it up -->
 <form name="inquiry" data-netlify="true" netlify-honeypot="company" hidden>
