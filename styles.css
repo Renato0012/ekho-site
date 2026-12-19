@@ -225,8 +225,23 @@ footer small{margin-left:auto;font-size:10px;color:var(--ash);letter-spacing:.2e
   .feature{grid-template-columns:1fr}
   .past{grid-template-columns:1fr}
   #contact{grid-template-columns:1fr}
-  .artist,.detail{grid-template-columns:1fr}
-  .bio{padding-top:0}
+  .detail{grid-template-columns:1fr}
+  .artist{grid-template-columns:minmax(0,66fr) minmax(0,34fr);gap:12px}
+  .artist-left{min-width:0;position:relative}
+  .artist h2{font-size:clamp(16px,5vw,22px);letter-spacing:.08em;margin:8px 0 0;position:relative;z-index:2}
+  .artist-left .small ~ .rule{margin-top:8px!important}
+  .artist .photo{min-width:0;position:absolute;left:0;right:0;top:90px;z-index:1}
+  .artist .photo img{width:100%;max-height:none}
+  .bio{min-width:0;padding-top:0;margin-right:calc(var(--pad) * -1 + 6px)}
+  .bio .rule{margin:6px 0 10px}
+  .bio p{font-size:11px;line-height:1.38;margin-bottom:8px;max-width:none}
+  .facts{grid-template-columns:minmax(0,1fr);gap:8px;margin-top:14px;padding-top:12px}
+  .facts>div{min-width:0}
+  .facts b{font-size:9px;margin-bottom:4px}
+  .facts span{overflow-wrap:anywhere;font-size:10.5px;line-height:1.5}
+  .sig{flex-wrap:nowrap;gap:6px;margin-top:20px;justify-content:flex-end;text-align:right;letter-spacing:.15em;font-size:9px;white-space:nowrap}
+  .sig .mark{font-size:12px}
+  .sig i{width:20px}
   .specs{grid-template-columns:120px 1fr}
   footer small{display:none}
 }
