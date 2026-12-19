@@ -234,6 +234,17 @@ footer small{margin-left:auto;font-size:10px;color:var(--ash);letter-spacing:.2e
   .nav ul{gap:12px}
   .nav ul button{font-size:9px;letter-spacing:.14em}
 }
+@media (max-width:480px){
+  #intro{display:block;position:relative;min-height:0}
+  .intro-copy{flex:none;width:40%;max-width:40%;padding:134px 0 0 var(--pad);position:relative;z-index:2}
+  .intro-copy .rule{margin:12px 0 14px}
+  .intro-copy h2{font-size:clamp(24px,7.4vw,32px)}
+  .philo{margin:12px 0 6px;font-size:12px;line-height:1.4}
+  .philo-2 p{font-size:12px;line-height:1.4;margin-bottom:.4em}
+  .cta{margin-top:72px;white-space:nowrap}
+  .intro-art{flex:none;position:absolute;top:214px;right:0;width:72%;max-width:72%;min-width:0;margin:0;padding:0;z-index:1}
+  .glimpse{margin-top:32px}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
