@@ -19,19 +19,21 @@ function stage(src, alt) {
   </div>`;
 }
 
-/* ---------- room photo slideshow ----------
+/* ---------- slideshow — used for piece room photos and show galleries ----------
    1 photo: static. 2+ photos: cross-fades back and forth (ping-pong,
-   not a loop) every 5s. Works with any number of photos. */
-let roomSlideTimer = null;
-function mountRoomSlides(container, photos, alt) {
-  clearInterval(roomSlideTimer);
-  roomSlideTimer = null;
+   not a loop) every 5s. Clicking an arrow stops the auto-advance for
+   good. Each container tracks its own timer, so multiple slideshows
+   on the page (or re-mounting the same one) never fight over one. */
+function mountSlideshow(container, photos, alt) {
+  clearInterval(container._slideTimer);
+  container._slideTimer = null;
+  photos = (photos || []).filter(Boolean);
   if (!photos.length) { container.innerHTML = ""; return; }
-  if (photos.length === 1) { container.innerHTML = stage(photos[0].image, alt); return; }
+  if (photos.length === 1) { container.innerHTML = stage(photos[0], alt); return; }
 
   const arrow = `<svg viewBox="0 0 22 10" fill="none" stroke="currentColor"><path d="M0 5h20M16 1l4 4-4 4"/></svg>`;
   container.innerHTML = `<div class="room-slides">
-    ${photos.map((p, i) => `<img src="${esc(p.image)}" alt="${esc(alt)}" loading="lazy" class="${i === 0 ? "active" : ""}">`).join("")}
+    ${photos.map((src, i) => `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" class="${i === 0 ? "active" : ""}">`).join("")}
     <button type="button" class="room-nav prev" aria-label="Previous photo">${arrow}</button>
     <button type="button" class="room-nav next" aria-label="Next photo">${arrow}</button>
   </div>`;
@@ -48,20 +50,16 @@ function mountRoomSlides(container, photos, alt) {
     if (next >= imgs.length || next < 0) { dir *= -1; next = idx + dir; }
     show(next);
   }
-  function restart() {
-    clearInterval(roomSlideTimer);
-    roomSlideTimer = setInterval(tick, 5000);
-  }
   function manual(delta) {
-    clearInterval(roomSlideTimer);
-    roomSlideTimer = null;
+    clearInterval(container._slideTimer);
+    container._slideTimer = null;
     const next = Math.max(0, Math.min(imgs.length - 1, idx + delta));
     if (next === idx) return;
     show(next);
   }
   container.querySelector(".room-nav.prev").addEventListener("click", () => manual(-1));
   container.querySelector(".room-nav.next").addEventListener("click", () => manual(1));
-  restart();
+  container._slideTimer = setInterval(tick, 5000);
 }
 
 async function getJSON(path) {
@@ -186,8 +184,7 @@ function showShowDetail(n) {
 
   const gallery = Array.isArray(s.gallery) ? s.gallery.filter(Boolean) : [];
   $("#s-gallery").hidden = gallery.length === 0;
-  $("#s-gallery").innerHTML = gallery.map(photo => `
-    <div class="piece"><div class="img">${stage(photo, `${s.title} — exhibition photo`)}</div></div>`).join("");
+  mountSlideshow($("#s-gallery"), gallery, `${s.title} — exhibition photo`);
 
   $("#s-ask").onclick = e => {
     e.preventDefault();
@@ -229,9 +226,9 @@ function showPiece(n, animate) {
   $("#d-price").textContent = p.price || "";
   $("#d-mean").textContent = p.description || "";
 
-  const roomPhotos = Array.isArray(p.room_photos) ? p.room_photos.filter(x => x && x.image) : [];
+  const roomPhotos = Array.isArray(p.room_photos) ? p.room_photos.filter(Boolean) : [];
   $("#d-room").hidden = roomPhotos.length === 0;
-  mountRoomSlides($("#d-room-photo"), roomPhotos, `${p.title} in a room`);
+  mountSlideshow($("#d-room-photo"), roomPhotos, `${p.title} in a room`);
   $("#d-room-caption").textContent = p.room_caption || "";
 
   $("#d-ask").onclick = e => {
@@ -761,10 +758,13 @@ loadContent().catch(err => {
 (() => {
   const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
   if (reduce) return;
-  const MIN_SCALE = 0.7, MAX_SCALE = 1.3;
   let items = [], ticking = false;
   function refresh() { items = [...document.querySelectorAll(".glimpse-row button")]; }
   function update() {
+    // Narrower screens keep 4-across at smaller gaps, so cap the growth
+    // tighter there to avoid pieces overlapping at full scale.
+    const narrow = innerWidth < 600;
+    const MIN_SCALE = narrow ? 0.85 : 0.7, MAX_SCALE = narrow ? 1.1 : 1.3;
     const vh = innerHeight;
     const start = vh, end = vh * 0.55;
     for (const el of items) {

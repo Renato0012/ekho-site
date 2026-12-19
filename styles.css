@@ -185,6 +185,7 @@ footer small{margin-left:auto;font-size:10px;color:var(--ash);letter-spacing:.2e
 .room-nav.prev svg{transform:scaleX(-1)}
 .room-nav.next{right:16px}
 .room figcaption{font-family:var(--serif);font-style:italic;color:var(--ash);margin-top:14px;font-size:16px}
+.show-gallery{margin-top:60px}
 .pager{display:flex;justify-content:space-between;align-items:center;margin-top:70px;padding-top:34px;border-top:1px solid var(--line)}
 .pager button{display:flex;align-items:center;gap:16px;font-size:11px;letter-spacing:.32em;text-transform:uppercase;font-weight:400}
 .pager svg{width:22px;height:10px}
@@ -205,17 +206,17 @@ footer small{margin-left:auto;font-size:10px;color:var(--ash);letter-spacing:.2e
   .nav ul{gap:16px}
   .nav ul button{font-size:9.5px;letter-spacing:.2em}
   .nav .dot{display:none}
-  #intro{height:auto;min-height:100svh;grid-template-columns:minmax(0,.95fr) minmax(0,1fr);grid-template-rows:auto auto;column-gap:14px}
-  .intro-copy{grid-column:1;grid-row:1;padding:100px 0 0 var(--pad);max-width:none}
+  #intro{height:auto;min-height:100svh;grid-template-columns:1fr;grid-template-rows:auto auto auto}
+  .intro-copy{grid-column:1;grid-row:1;padding:100px var(--pad) 0;max-width:none}
   .intro-copy h2{font-size:clamp(30px,9vw,44px)}
   .crumbs{flex-wrap:wrap;row-gap:6px}
   .philo{max-width:none;font-size:15px}
   .philo-2{max-width:none}
   .philo-2 p{font-size:13px}
-  .intro-art{grid-column:2;grid-row:1;align-self:center;align-items:center;height:auto;padding-top:20px;padding-right:var(--pad)}
-  .intro-art img{height:auto;width:100%;max-height:62vh}
-  .glimpse{grid-row:2}
-  .glimpse-row{grid-template-columns:repeat(2,1fr);row-gap:48px;margin-top:24px}
+  .intro-art{grid-column:1;grid-row:2;align-self:center;justify-self:center;align-items:center;height:auto;width:100%;padding:30px 0 0}
+  .intro-art img{height:auto;width:100%;max-width:480px;max-height:70vh;margin:0 auto}
+  .glimpse{grid-row:3}
+  .glimpse-row{grid-template-columns:repeat(4,1fr);gap:14px;row-gap:0;margin-top:24px}
   .glimpse-row img{height:auto;width:100%}
   .intro-copy .rule{margin:24px 0 26px}
   .philo{margin-top:26px}

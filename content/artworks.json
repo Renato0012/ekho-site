@@ -1,177 +1,177 @@
 {
   "items": [
-  {
-    "title": "Continuum IX",
-    "photo": "/images/uploads/artwork-amber-turquoise.jpg",
-    "dimensions": "",
-    "materials": "",
-    "year": "",
-    "description": "",
-    "room_photos": [
-      { "image": "/images/uploads/room-amber-turquoise.jpg" }
-    ],
-    "room_caption": "Continuum IX in a private residence",
-    "hidden": false
-  },
-  {
-    "title": "Continuum VIII",
-    "photo": "/images/uploads/artwork-crimson-framed.jpg",
-    "dimensions": "24\" W × 4\" D × 24\" H",
-    "materials": "Reclaimed wood, acrylic, lacquer",
-    "year": "2025",
-    "price": "$3,800",
-    "description": "Set inside its own aluminum frame, like a window onto something still moving. The surface folds the way fabric does under pressure.",
-    "room_photos": [
-      { "image": "/images/uploads/room-red-framed.jpg" },
-      { "image": "/images/uploads/room-red-framed-2.jpg" }
-    ],
-    "room_caption": "Continuum VIII in a private residence",
-    "hidden": false
-  },
-  {
-    "title": "Continuum VII",
-    "photo": "/images/uploads/artwork-black-horizon-v2.jpg",
-    "dimensions": "40\" W × 6\" D × 10\" H",
-    "materials": "Reclaimed wood, spray paint, lacquer",
-    "year": "2025",
-    "price": "$3,000",
-    "description": "A horizon line broken into shards and rebuilt flat. The darkest piece in the collection, read almost entirely by its own shadow.",
-    "room_photos": [
-      { "image": "/images/uploads/room-living-b.jpg" }
-    ],
-    "room_caption": "Continuum VII in a private residence",
-    "hidden": false
-  },
-  {
-    "title": "Continuum VI",
-    "photo": "/images/uploads/artwork-black-fracture-v2.jpg",
-    "dimensions": "24\" W × 4\" D × 36\" H",
-    "materials": "Reclaimed wood, spray paint, lacquer",
-    "year": "2025",
-    "price": "$950",
-    "description": "A grid with something missing from its center. The absence is as deliberate as everything that surrounds it.",
-    "room_photos": [
-      { "image": "/images/uploads/room-living-a.jpg" }
-    ],
-    "room_caption": "Continuum VI in a private residence",
-    "hidden": false
-  },
-  {
-    "title": "Continuum V",
-    "photo": "/images/uploads/artwork-white-fracture.jpg",
-    "dimensions": "24\" W × 4\" D × 36\" H",
-    "materials": "Reclaimed wood, acrylic, lacquer",
-    "year": "2024",
-    "price": "$950",
-    "description": "The bone-white counterpart to Continuum VI. Where the dark grid hides its break, this one shows the fracture in full light.",
-    "room_photos": [
-      { "image": "/images/uploads/room-living-b.jpg" }
-    ],
-    "room_caption": "Continuum V in a private residence",
-    "hidden": false
-  },
-  {
-    "title": "Continuum IV",
-    "photo": "/images/uploads/artwork-white-and-wood.jpg",
-    "dimensions": "18\" W × 4\" D × 40\" H",
-    "materials": "Reclaimed wood, acrylic, lacquer",
-    "year": "2024",
-    "price": "$2,000",
-    "description": "A single uncarved strip of walnut runs through an otherwise bone-white grid, left raw on purpose, a reminder of what the material looked like before.",
-    "room_photos": [
-      { "image": "/images/uploads/room-bone-walnut.jpg" },
-      { "image": "/images/uploads/room-bone-walnut-2.jpg" }
-    ],
-    "room_caption": "Continuum IV in a private residence",
-    "hidden": false
-  },
-  {
-    "title": "Continuum III",
-    "photo": "/images/uploads/artwork-ember-totem.jpg",
-    "dimensions": "10\" W × 4\" D × 44\" H",
-    "materials": "Reclaimed wood, spray paint, lacquer",
-    "year": "2024",
-    "price": "$4,000",
-    "description": "Heat held in a column. Hand-carved facets in red, orange, and burnt gold, with a single raw edge left exposed at the top.",
-    "room_photos": [
-      { "image": "/images/uploads/room-red-column.jpg" }
-    ],
-    "room_caption": "Continuum III in a private residence",
-    "hidden": false
-  },
-  {
-    "title": "Continuum II",
-    "photo": "/images/uploads/artwork-violet-tower.jpg",
-    "dimensions": "14\" W × 4\" D × 44\" H",
-    "materials": "Reclaimed wood, acrylic, lacquer",
-    "year": "2023",
-    "price": "$3,500",
-    "description": "Dusk carved into a grid of twenty-four tiles. The second piece in the series, and the first to use color as current rather than surface.",
-    "room_photos": [
-      { "image": "/images/uploads/room-purple-wave.jpg" },
-      { "image": "/images/uploads/room-purple-wave-2.jpg" }
-    ],
-    "room_caption": "Continuum II in a private residence",
-    "hidden": false
-  },
-  {
-    "title": "Continuum I",
-    "photo": "/images/uploads/artwork-blue-tower.jpg",
-    "dimensions": "16\" W × 4\" D × 42\" H",
-    "materials": "Reclaimed wood, acrylic, lacquer",
-    "year": "2023",
-    "price": "$3,500",
-    "description": "The first piece in the Continuum series. Water remembered in wood, carved so the wave only reads when every tile is together.",
-    "room_photos": [
-      { "image": "/images/uploads/room-blue-wave.jpg" },
-      { "image": "/images/uploads/room-blue-wave-2.jpg" }
-    ],
-    "room_caption": "Continuum I in a private residence",
-    "hidden": false
-  },
-  {
-    "title": "Draft piece",
-    "photo": "/images/uploads/placeholder-artwork-9.svg",
-    "dimensions": "",
-    "materials": "",
-    "year": "",
-    "description": "",
-    "room_photos": [],
-    "room_caption": "",
-    "hidden": true
-  },
-  {
-    "title": "Draft piece",
-    "photo": "/images/uploads/placeholder-artwork-10.svg",
-    "dimensions": "",
-    "materials": "",
-    "year": "",
-    "description": "",
-    "room_photos": [],
-    "room_caption": "",
-    "hidden": true
-  },
-  {
-    "title": "Draft piece",
-    "photo": "/images/uploads/placeholder-artwork-11.svg",
-    "dimensions": "",
-    "materials": "",
-    "year": "",
-    "description": "",
-    "room_photos": [],
-    "room_caption": "",
-    "hidden": true
-  },
-  {
-    "title": "Draft piece",
-    "photo": "/images/uploads/placeholder-artwork-12.svg",
-    "dimensions": "",
-    "materials": "",
-    "year": "",
-    "description": "",
-    "room_photos": [],
-    "room_caption": "",
-    "hidden": true
-  }
+    {
+      "title": "Continuum IX",
+      "photo": "/images/uploads/artwork-amber-turquoise.jpg",
+      "dimensions": "",
+      "materials": "",
+      "year": "",
+      "description": "",
+      "room_photos": [
+        "/images/uploads/room-amber-turquoise.jpg"
+      ],
+      "room_caption": "Continuum IX in a private residence",
+      "hidden": false
+    },
+    {
+      "title": "Continuum VIII",
+      "photo": "/images/uploads/artwork-crimson-framed.jpg",
+      "dimensions": "24\" W × 4\" D × 24\" H",
+      "materials": "Reclaimed wood, acrylic, lacquer",
+      "year": "2025",
+      "price": "$3,800",
+      "description": "Set inside its own aluminum frame, like a window onto something still moving. The surface folds the way fabric does under pressure.",
+      "room_photos": [
+        "/images/uploads/room-red-framed.jpg",
+        "/images/uploads/room-red-framed-2.jpg"
+      ],
+      "room_caption": "Continuum VIII in a private residence",
+      "hidden": false
+    },
+    {
+      "title": "Continuum VII",
+      "photo": "/images/uploads/artwork-black-horizon-v2.jpg",
+      "dimensions": "40\" W × 6\" D × 10\" H",
+      "materials": "Reclaimed wood, spray paint, lacquer",
+      "year": "2025",
+      "price": "$3,000",
+      "description": "A horizon line broken into shards and rebuilt flat. The darkest piece in the collection, read almost entirely by its own shadow.",
+      "room_photos": [
+        "/images/uploads/room-living-b.jpg"
+      ],
+      "room_caption": "Continuum VII in a private residence",
+      "hidden": false
+    },
+    {
+      "title": "Continuum VI",
+      "photo": "/images/uploads/artwork-black-fracture-v2.jpg",
+      "dimensions": "24\" W × 4\" D × 36\" H",
+      "materials": "Reclaimed wood, spray paint, lacquer",
+      "year": "2025",
+      "price": "$950",
+      "description": "A grid with something missing from its center. The absence is as deliberate as everything that surrounds it.",
+      "room_photos": [
+        "/images/uploads/room-living-a.jpg"
+      ],
+      "room_caption": "Continuum VI in a private residence",
+      "hidden": false
+    },
+    {
+      "title": "Continuum V",
+      "photo": "/images/uploads/artwork-white-fracture.jpg",
+      "dimensions": "24\" W × 4\" D × 36\" H",
+      "materials": "Reclaimed wood, acrylic, lacquer",
+      "year": "2024",
+      "price": "$950",
+      "description": "The bone-white counterpart to Continuum VI. Where the dark grid hides its break, this one shows the fracture in full light.",
+      "room_photos": [
+        "/images/uploads/room-living-b.jpg"
+      ],
+      "room_caption": "Continuum V in a private residence",
+      "hidden": false
+    },
+    {
+      "title": "Continuum IV",
+      "photo": "/images/uploads/artwork-white-and-wood.jpg",
+      "dimensions": "18\" W × 4\" D × 40\" H",
+      "materials": "Reclaimed wood, acrylic, lacquer",
+      "year": "2024",
+      "price": "$2,000",
+      "description": "A single uncarved strip of walnut runs through an otherwise bone-white grid, left raw on purpose, a reminder of what the material looked like before.",
+      "room_photos": [
+        "/images/uploads/room-bone-walnut.jpg",
+        "/images/uploads/room-bone-walnut-2.jpg"
+      ],
+      "room_caption": "Continuum IV in a private residence",
+      "hidden": false
+    },
+    {
+      "title": "Continuum III",
+      "photo": "/images/uploads/artwork-ember-totem.jpg",
+      "dimensions": "10\" W × 4\" D × 44\" H",
+      "materials": "Reclaimed wood, spray paint, lacquer",
+      "year": "2024",
+      "price": "$4,000",
+      "description": "Heat held in a column. Hand-carved facets in red, orange, and burnt gold, with a single raw edge left exposed at the top.",
+      "room_photos": [
+        "/images/uploads/room-red-column.jpg"
+      ],
+      "room_caption": "Continuum III in a private residence",
+      "hidden": false
+    },
+    {
+      "title": "Continuum II",
+      "photo": "/images/uploads/artwork-violet-tower.jpg",
+      "dimensions": "14\" W × 4\" D × 44\" H",
+      "materials": "Reclaimed wood, acrylic, lacquer",
+      "year": "2023",
+      "price": "$3,500",
+      "description": "Dusk carved into a grid of twenty-four tiles. The second piece in the series, and the first to use color as current rather than surface.",
+      "room_photos": [
+        "/images/uploads/room-purple-wave.jpg",
+        "/images/uploads/room-purple-wave-2.jpg"
+      ],
+      "room_caption": "Continuum II in a private residence",
+      "hidden": false
+    },
+    {
+      "title": "Continuum I",
+      "photo": "/images/uploads/artwork-blue-tower.jpg",
+      "dimensions": "16\" W × 4\" D × 42\" H",
+      "materials": "Reclaimed wood, acrylic, lacquer",
+      "year": "2023",
+      "price": "$3,500",
+      "description": "The first piece in the Continuum series. Water remembered in wood, carved so the wave only reads when every tile is together.",
+      "room_photos": [
+        "/images/uploads/room-blue-wave.jpg",
+        "/images/uploads/room-blue-wave-2.jpg"
+      ],
+      "room_caption": "Continuum I in a private residence",
+      "hidden": false
+    },
+    {
+      "title": "Draft piece",
+      "photo": "/images/uploads/placeholder-artwork-9.svg",
+      "dimensions": "",
+      "materials": "",
+      "year": "",
+      "description": "",
+      "room_photos": [],
+      "room_caption": "",
+      "hidden": true
+    },
+    {
+      "title": "Draft piece",
+      "photo": "/images/uploads/placeholder-artwork-10.svg",
+      "dimensions": "",
+      "materials": "",
+      "year": "",
+      "description": "",
+      "room_photos": [],
+      "room_caption": "",
+      "hidden": true
+    },
+    {
+      "title": "Draft piece",
+      "photo": "/images/uploads/placeholder-artwork-11.svg",
+      "dimensions": "",
+      "materials": "",
+      "year": "",
+      "description": "",
+      "room_photos": [],
+      "room_caption": "",
+      "hidden": true
+    },
+    {
+      "title": "Draft piece",
+      "photo": "/images/uploads/placeholder-artwork-12.svg",
+      "dimensions": "",
+      "materials": "",
+      "year": "",
+      "description": "",
+      "room_photos": [],
+      "room_caption": "",
+      "hidden": true
+    }
   ]
 }
