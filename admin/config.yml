@@ -60,8 +60,13 @@ collections:
               - { label: "Year", name: "year", widget: "string" }
               - { label: "Price (optional)", name: "price", widget: "string", required: false, hint: "e.g. $3,500. Leave blank to hide the price on the piece's page." }
               - { label: "Description", name: "description", widget: "text", hint: "What this piece is about. Shown on the piece's own page." }
-              - { label: "Room photo (optional)", name: "room_photo", widget: "image", required: false, hint: "Optional photo of the piece in a living space, shown at the bottom of the piece's page." }
-              - { label: "Room photo caption (optional)", name: "room_caption", widget: "string", required: false }
+              - label: "Room photos (optional)"
+                name: "room_photos"
+                widget: "list"
+                required: false
+                hint: "Photos of the piece in a living space, shown at the bottom of the piece's page. Add as many as you'd like — with more than one, they'll auto-advance every 5 seconds."
+                field: { label: "Photo", name: "image", widget: "image" }
+              - { label: "Room photo caption (optional)", name: "room_caption", widget: "string", required: false, hint: "Shown under the room photo(s). One caption for the whole set." }
               - { label: "Hide this piece", name: "hidden", widget: "boolean", default: false, hint: "Turn on to take this piece off the live site without deleting it." }
 
   - name: "shows"

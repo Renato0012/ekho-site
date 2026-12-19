@@ -7,7 +7,9 @@
     "materials": "",
     "year": "",
     "description": "",
-    "room_photo": "/images/uploads/room-amber-turquoise.jpg",
+    "room_photos": [
+      { "image": "/images/uploads/room-amber-turquoise.jpg" }
+    ],
     "room_caption": "Continuum IX in a private residence",
     "hidden": false
   },
@@ -19,7 +21,10 @@
     "year": "2025",
     "price": "$3,800",
     "description": "Set inside its own aluminum frame, like a window onto something still moving. The surface folds the way fabric does under pressure.",
-    "room_photo": "/images/uploads/room-red-framed.jpg",
+    "room_photos": [
+      { "image": "/images/uploads/room-red-framed.jpg" },
+      { "image": "/images/uploads/room-red-framed-2.jpg" }
+    ],
     "room_caption": "Continuum VIII in a private residence",
     "hidden": false
   },
@@ -31,7 +36,9 @@
     "year": "2025",
     "price": "$3,000",
     "description": "A horizon line broken into shards and rebuilt flat. The darkest piece in the collection, read almost entirely by its own shadow.",
-    "room_photo": "/images/uploads/room-living-b.jpg",
+    "room_photos": [
+      { "image": "/images/uploads/room-living-b.jpg" }
+    ],
     "room_caption": "Continuum VII in a private residence",
     "hidden": false
   },
@@ -43,7 +50,9 @@
     "year": "2025",
     "price": "$950",
     "description": "A grid with something missing from its center. The absence is as deliberate as everything that surrounds it.",
-    "room_photo": "/images/uploads/room-living-a.jpg",
+    "room_photos": [
+      { "image": "/images/uploads/room-living-a.jpg" }
+    ],
     "room_caption": "Continuum VI in a private residence",
     "hidden": false
   },
@@ -55,7 +64,9 @@
     "year": "2024",
     "price": "$950",
     "description": "The bone-white counterpart to Continuum VI. Where the dark grid hides its break, this one shows the fracture in full light.",
-    "room_photo": "/images/uploads/room-living-b.jpg",
+    "room_photos": [
+      { "image": "/images/uploads/room-living-b.jpg" }
+    ],
     "room_caption": "Continuum V in a private residence",
     "hidden": false
   },
@@ -67,7 +78,10 @@
     "year": "2024",
     "price": "$2,000",
     "description": "A single uncarved strip of walnut runs through an otherwise bone-white grid, left raw on purpose, a reminder of what the material looked like before.",
-    "room_photo": "/images/uploads/room-bone-walnut.jpg",
+    "room_photos": [
+      { "image": "/images/uploads/room-bone-walnut.jpg" },
+      { "image": "/images/uploads/room-bone-walnut-2.jpg" }
+    ],
     "room_caption": "Continuum IV in a private residence",
     "hidden": false
   },
@@ -79,7 +93,9 @@
     "year": "2024",
     "price": "$4,000",
     "description": "Heat held in a column. Hand-carved facets in red, orange, and burnt gold, with a single raw edge left exposed at the top.",
-    "room_photo": "/images/uploads/room-red-column.jpg",
+    "room_photos": [
+      { "image": "/images/uploads/room-red-column.jpg" }
+    ],
     "room_caption": "Continuum III in a private residence",
     "hidden": false
   },
@@ -91,7 +107,10 @@
     "year": "2023",
     "price": "$3,500",
     "description": "Dusk carved into a grid of twenty-four tiles. The second piece in the series, and the first to use color as current rather than surface.",
-    "room_photo": "/images/uploads/room-purple-wave.jpg",
+    "room_photos": [
+      { "image": "/images/uploads/room-purple-wave.jpg" },
+      { "image": "/images/uploads/room-purple-wave-2.jpg" }
+    ],
     "room_caption": "Continuum II in a private residence",
     "hidden": false
   },
@@ -103,7 +122,10 @@
     "year": "2023",
     "price": "$3,500",
     "description": "The first piece in the Continuum series. Water remembered in wood, carved so the wave only reads when every tile is together.",
-    "room_photo": "/images/uploads/room-blue-wave.jpg",
+    "room_photos": [
+      { "image": "/images/uploads/room-blue-wave.jpg" },
+      { "image": "/images/uploads/room-blue-wave-2.jpg" }
+    ],
     "room_caption": "Continuum I in a private residence",
     "hidden": false
   },
@@ -114,7 +136,7 @@
     "materials": "",
     "year": "",
     "description": "",
-    "room_photo": "",
+    "room_photos": [],
     "room_caption": "",
     "hidden": true
   },
@@ -125,7 +147,7 @@
     "materials": "",
     "year": "",
     "description": "",
-    "room_photo": "",
+    "room_photos": [],
     "room_caption": "",
     "hidden": true
   },
@@ -136,7 +158,7 @@
     "materials": "",
     "year": "",
     "description": "",
-    "room_photo": "",
+    "room_photos": [],
     "room_caption": "",
     "hidden": true
   },
@@ -147,7 +169,7 @@
     "materials": "",
     "year": "",
     "description": "",
-    "room_photo": "",
+    "room_photos": [],
     "room_caption": "",
     "hidden": true
   }

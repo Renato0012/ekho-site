@@ -175,6 +175,9 @@ footer small{margin-left:auto;font-size:10px;color:var(--ash);letter-spacing:.2e
 .inquire{margin-top:34px}
 .room{margin-top:80px;margin-bottom:60px}
 .room img{width:100%}
+.room-slides{position:relative;width:100%;aspect-ratio:3/2;overflow:hidden}
+.room-slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s var(--ease)}
+.room-slides img.active{opacity:1}
 .room figcaption{font-family:var(--serif);font-style:italic;color:var(--ash);margin-top:14px;font-size:16px}
 .pager{display:flex;justify-content:space-between;align-items:center;margin-top:70px;padding-top:34px;border-top:1px solid var(--line)}
 .pager button{display:flex;align-items:center;gap:16px;font-size:11px;letter-spacing:.32em;text-transform:uppercase;font-weight:400}
@@ -203,10 +206,10 @@ footer small{margin-left:auto;font-size:10px;color:var(--ash);letter-spacing:.2e
   .philo{max-width:none;font-size:15px}
   .philo-2{max-width:none}
   .philo-2 p{font-size:13px}
-  .intro-art{grid-column:2;grid-row:1;align-self:start;align-items:flex-start;height:auto;padding-top:20px;padding-right:var(--pad)}
+  .intro-art{grid-column:2;grid-row:1;align-self:center;align-items:center;height:auto;padding-top:20px;padding-right:var(--pad)}
   .intro-art img{height:auto;width:100%;max-height:62vh}
   .glimpse{grid-row:2}
-  .glimpse-row{margin-top:24px}
+  .glimpse-row{grid-template-columns:repeat(2,1fr);row-gap:48px;margin-top:24px}
   .glimpse-row img{height:auto;width:100%}
   .intro-copy .rule{margin:24px 0 26px}
   .philo{margin-top:26px}

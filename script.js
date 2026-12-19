@@ -19,6 +19,31 @@ function stage(src, alt) {
   </div>`;
 }
 
+/* ---------- room photo slideshow ----------
+   1 photo: static. 2+ photos: cross-fades back and forth (ping-pong,
+   not a loop) every 5s. Works with any number of photos. */
+let roomSlideTimer = null;
+function mountRoomSlides(container, photos, alt) {
+  clearInterval(roomSlideTimer);
+  roomSlideTimer = null;
+  if (!photos.length) { container.innerHTML = ""; return; }
+  if (photos.length === 1) { container.innerHTML = stage(photos[0].image, alt); return; }
+
+  container.innerHTML = `<div class="room-slides">${photos.map((p, i) =>
+    `<img src="${esc(p.image)}" alt="${esc(alt)}" loading="lazy" class="${i === 0 ? "active" : ""}">`
+  ).join("")}</div>`;
+
+  const imgs = [...container.querySelectorAll(".room-slides img")];
+  let idx = 0, dir = 1;
+  roomSlideTimer = setInterval(() => {
+    let next = idx + dir;
+    if (next >= imgs.length || next < 0) { dir *= -1; next = idx + dir; }
+    imgs[idx].classList.remove("active");
+    imgs[next].classList.add("active");
+    idx = next;
+  }, 5000);
+}
+
 async function getJSON(path) {
   const res = await fetch(path, { cache: "no-store" });
   if (!res.ok) throw new Error(`Failed to load ${path}`);
@@ -184,12 +209,10 @@ function showPiece(n, animate) {
   $("#d-price").textContent = p.price || "";
   $("#d-mean").textContent = p.description || "";
 
-  const hasRoom = !!p.room_photo;
-  $("#d-room").hidden = !hasRoom;
-  if (hasRoom) {
-    $("#d-room-photo").innerHTML = stage(p.room_photo, `${p.title} in a room`);
-    $("#d-room-caption").textContent = p.room_caption || "";
-  }
+  const roomPhotos = Array.isArray(p.room_photos) ? p.room_photos.filter(x => x && x.image) : [];
+  $("#d-room").hidden = roomPhotos.length === 0;
+  mountRoomSlides($("#d-room-photo"), roomPhotos, `${p.title} in a room`);
+  $("#d-room-caption").textContent = p.room_caption || "";
 
   $("#d-ask").onclick = e => {
     e.preventDefault();
@@ -718,7 +741,7 @@ loadContent().catch(err => {
 (() => {
   const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
   if (reduce) return;
-  const MIN_SCALE = 0.8;
+  const MIN_SCALE = 0.7, MAX_SCALE = 1.3;
   let items = [], ticking = false;
   function refresh() { items = [...document.querySelectorAll(".glimpse-row button")]; }
   function update() {
@@ -729,7 +752,7 @@ loadContent().catch(err => {
       const center = r.top + r.height / 2;
       let p = (start - center) / (start - end);
       p = Math.max(0, Math.min(1, p));
-      el.style.setProperty("--grow-scale", MIN_SCALE + p * (1 - MIN_SCALE));
+      el.style.setProperty("--grow-scale", MIN_SCALE + p * (MAX_SCALE - MIN_SCALE));
     }
   }
   function onScroll() {
