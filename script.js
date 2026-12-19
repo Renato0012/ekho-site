@@ -29,19 +29,39 @@ function mountRoomSlides(container, photos, alt) {
   if (!photos.length) { container.innerHTML = ""; return; }
   if (photos.length === 1) { container.innerHTML = stage(photos[0].image, alt); return; }
 
-  container.innerHTML = `<div class="room-slides">${photos.map((p, i) =>
-    `<img src="${esc(p.image)}" alt="${esc(alt)}" loading="lazy" class="${i === 0 ? "active" : ""}">`
-  ).join("")}</div>`;
+  const arrow = `<svg viewBox="0 0 22 10" fill="none" stroke="currentColor"><path d="M0 5h20M16 1l4 4-4 4"/></svg>`;
+  container.innerHTML = `<div class="room-slides">
+    ${photos.map((p, i) => `<img src="${esc(p.image)}" alt="${esc(alt)}" loading="lazy" class="${i === 0 ? "active" : ""}">`).join("")}
+    <button type="button" class="room-nav prev" aria-label="Previous photo">${arrow}</button>
+    <button type="button" class="room-nav next" aria-label="Next photo">${arrow}</button>
+  </div>`;
 
   const imgs = [...container.querySelectorAll(".room-slides img")];
   let idx = 0, dir = 1;
-  roomSlideTimer = setInterval(() => {
-    let next = idx + dir;
-    if (next >= imgs.length || next < 0) { dir *= -1; next = idx + dir; }
+  function show(next) {
     imgs[idx].classList.remove("active");
     imgs[next].classList.add("active");
     idx = next;
-  }, 5000);
+  }
+  function tick() {
+    let next = idx + dir;
+    if (next >= imgs.length || next < 0) { dir *= -1; next = idx + dir; }
+    show(next);
+  }
+  function restart() {
+    clearInterval(roomSlideTimer);
+    roomSlideTimer = setInterval(tick, 5000);
+  }
+  function manual(delta) {
+    clearInterval(roomSlideTimer);
+    roomSlideTimer = null;
+    const next = Math.max(0, Math.min(imgs.length - 1, idx + delta));
+    if (next === idx) return;
+    show(next);
+  }
+  container.querySelector(".room-nav.prev").addEventListener("click", () => manual(-1));
+  container.querySelector(".room-nav.next").addEventListener("click", () => manual(1));
+  restart();
 }
 
 async function getJSON(path) {
