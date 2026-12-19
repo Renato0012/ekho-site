@@ -399,14 +399,22 @@ $("#form").addEventListener("submit", e => {
       ctx.drawImage(off, Math.max(0, srcX), Math.max(0, wob * sy), srcW, off.height - Math.abs(wob * sy), x, 0, s, cv.height);
     }
   }
+  let lastPointerAt = -Infinity;
   function loop() {
     if (!run) return;
-    t += .012; px += (tx - px) * .04; py += (ty - py) * .04;
+    t += .012;
+    // Drift the glow on its own whenever there's no recent pointer input —
+    // keeps it moving on touch devices and whenever the mouse sits still.
+    if (t - lastPointerAt > 2) {
+      tx = .5 + .32 * Math.sin(t * .09);
+      ty = .5 + .24 * Math.cos(t * .07);
+    }
+    px += (tx - px) * .04; py += (ty - py) * .04;
     draw(); requestAnimationFrame(loop);
   }
   size();
   addEventListener("resize", () => { size(); if (reduce) draw(); });
-  addEventListener("pointermove", e => { tx = e.clientX / innerWidth; ty = e.clientY / innerHeight; }, { passive: true });
+  addEventListener("pointermove", e => { tx = e.clientX / innerWidth; ty = e.clientY / innerHeight; lastPointerAt = t; }, { passive: true });
   if (reduce) { t = 2; draw(); }
   else {
     new IntersectionObserver(([en]) => { const was = run; run = en.isIntersecting; if (run && !was) loop(); }).observe($("#home"));
