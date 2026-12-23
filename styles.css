@@ -175,7 +175,7 @@ footer small{margin-left:auto;font-size:10px;color:var(--ash);letter-spacing:.2e
 .artist .photo .photo-mobile{display:none}
 .bio{padding-top:clamp(0px,9vw,140px)}
 .bio .rule{margin:20px 0 34px}
-.bio p{font-size:19px;line-height:1.65;margin-bottom:28px;max-width:38ch}
+.bio p,.bio-rest p{font-size:19px;line-height:1.65;margin-bottom:28px;max-width:38ch}
 .facts{display:grid;grid-template-columns:1fr 1.3fr;gap:30px;border-top:1px solid var(--line);margin-top:64px;padding-top:44px}
 .facts b{display:block;font-weight:500;font-size:11px;letter-spacing:.24em;margin-bottom:14px}
 .facts span{font-size:13px;letter-spacing:.22em;line-height:2.1;text-transform:uppercase;color:rgba(239,231,220,.85)}
@@ -235,10 +235,11 @@ footer small{margin-left:auto;font-size:10px;color:var(--ash);letter-spacing:.2e
   .philo{max-width:none;font-size:15px;margin-top:26px}
   .philo-2{max-width:none}
   .philo-2 p{font-size:13px}
-  .meet-artist{margin-top:60px;padding-top:50px}
+  .meet-artist{margin-top:100px;padding-top:60px}
   .meet-artist-photo{width:min(220px,46vw)}
   .glimpse{margin-top:16px}
   .glimpse-row{grid-template-columns:repeat(2,1fr);gap:20px;row-gap:48px;margin-top:24px}
+  .glimpse-foot{margin-top:44px}
   .glimpse-row img{height:auto;width:100%}
   .intro-copy .rule{margin:24px 0 26px}
   .cta{margin-top:26px}
@@ -254,21 +255,23 @@ footer small{margin-left:auto;font-size:10px;color:var(--ash);letter-spacing:.2e
   #contact{grid-template-columns:1fr}
   .detail{grid-template-columns:1fr}
   .artist{grid-template-columns:minmax(0,66fr) minmax(0,34fr);gap:12px}
-  .artist-left{min-width:0;position:relative}
-  .artist h2{font-size:clamp(24px,8.5vw,32px);letter-spacing:.09em;margin:8px 0 0;position:relative;z-index:2}
+  .artist-left{min-width:0}
+  .artist h2{font-size:clamp(24px,8.5vw,32px);letter-spacing:.09em;margin:8px 0 0}
   .artist-left .small ~ .rule{margin-top:8px!important}
-  .artist .photo{min-width:0;position:absolute;left:0;right:0;top:124px;z-index:1}
+  .artist .photo{min-width:0;margin-top:20px}
   .artist .photo img{width:100%;max-height:none}
   .artist .photo .photo-desktop{display:none}
   .artist .photo .photo-mobile{display:block}
-  .bio{min-width:0;padding-top:0;margin-right:calc(var(--pad) * -1 + 16px)}
+  .bio-wrap{display:contents}
+  .bio{min-width:0;padding-top:0}
   .bio .rule{margin:6px 0 10px}
-  .bio p{font-size:11px;line-height:1.38;margin-bottom:8px;max-width:none}
-  .facts{grid-template-columns:minmax(0,1fr);gap:8px;margin-top:14px;padding-top:12px;margin-right:24px}
+  .bio p,.bio-rest p{font-size:11px;line-height:1.38;margin-bottom:8px;max-width:none}
+  .bio-rest{grid-column:1/-1;min-width:0;margin-top:6px}
+  .facts{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:14px;padding-top:12px}
   .facts>div{min-width:0}
   .facts b{font-size:9px;margin-bottom:4px}
-  .facts span{overflow-wrap:anywhere;font-size:10.5px;line-height:1.5}
-  .sig{flex-wrap:nowrap;gap:6px;margin-top:20px;margin-right:24px;justify-content:flex-end;text-align:right;letter-spacing:.15em;font-size:9px;white-space:nowrap}
+  .facts span{overflow-wrap:anywhere;font-size:11px;line-height:1.6;letter-spacing:.14em}
+  .sig{flex-wrap:nowrap;gap:10px;margin-top:20px;justify-content:flex-end;text-align:right;letter-spacing:.15em;font-size:10px}
   .sig .mark{font-size:12px}
   .sig i{width:20px}
   .specs{grid-template-columns:120px 1fr}

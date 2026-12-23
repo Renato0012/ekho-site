@@ -98,7 +98,8 @@ function renderAbout() {
       <img class="photo-mobile" src="${esc(mobileSrc)}" alt="${esc(alt)}" loading="lazy">
     </div>`;
   }
-  $("#bio").innerHTML = nl2br(ABOUT.bio);
+  $("#bio-intro").innerHTML = nl2br(ABOUT.bio);
+  $("#bio-rest").innerHTML = "";
   $("#fact-location").textContent = ABOUT.based_in || "";
   $("#fact-medium").textContent = ABOUT.medium || "";
   $("#fact-email").innerHTML = ABOUT.email ? `<a href="mailto:${esc(ABOUT.email)}">${esc(ABOUT.email)}</a>` : "";
