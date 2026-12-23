@@ -23,27 +23,44 @@ function stage(src, alt) {
    1 photo: static. 2+ photos: cross-fades back and forth (ping-pong,
    not a loop) every 5s. Clicking an arrow stops the auto-advance for
    good. Each container tracks its own timer, so multiple slideshows
-   on the page (or re-mounting the same one) never fight over one. */
-function mountSlideshow(container, photos, alt) {
+   on the page (or re-mounting the same one) never fight over one.
+   `labels` is optional: one {title, n} per photo (n = piece number for
+   data-go="work-n"), used only by the home page's mixed-piece slideshow
+   so a visitor can see and open whichever piece is currently showing. */
+function mountSlideshow(container, photos, alt, labels) {
   clearInterval(container._slideTimer);
   container._slideTimer = null;
   photos = (photos || []).filter(Boolean);
   if (!photos.length) { container.innerHTML = ""; return; }
-  if (photos.length === 1) { container.innerHTML = stage(photos[0], alt); return; }
+
+  const caption = i => (labels && labels[i])
+    ? `<a class="slide-caption" href="#work-${labels[i].n}" data-go="work-${labels[i].n}">${esc(labels[i].title)}</a>` : "";
+
+  if (photos.length === 1) {
+    container.innerHTML = `<div class="stage"><img src="${esc(photos[0])}" alt="${esc(alt)}" loading="lazy">${caption(0)}</div>`;
+    return;
+  }
 
   const arrow = `<svg viewBox="0 0 22 10" fill="none" stroke="currentColor"><path d="M0 5h20M16 1l4 4-4 4"/></svg>`;
   container.innerHTML = `<div class="room-slides">
     ${photos.map((src, i) => `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" class="${i === 0 ? "active" : ""}">`).join("")}
     <button type="button" class="room-nav prev" aria-label="Previous photo">${arrow}</button>
     <button type="button" class="room-nav next" aria-label="Next photo">${arrow}</button>
+    ${caption(0)}
   </div>`;
 
   const imgs = [...container.querySelectorAll(".room-slides img")];
+  const captionEl = container.querySelector(".slide-caption");
   let idx = 0, dir = 1;
   function show(next) {
     imgs[idx].classList.remove("active");
     imgs[next].classList.add("active");
     idx = next;
+    if (captionEl && labels && labels[idx]) {
+      captionEl.textContent = labels[idx].title;
+      captionEl.setAttribute("href", `#work-${labels[idx].n}`);
+      captionEl.setAttribute("data-go", `work-${labels[idx].n}`);
+    }
   }
   function tick() {
     let next = idx + dir;
@@ -121,8 +138,17 @@ function renderHomeIntro() {
 
   // Home hero art: a slideshow of the featured pieces in a room, not
   // the artist's own portrait — gives a sense of the work in a home.
-  const homeRoomPhotos = glimpse.flatMap(p => (Array.isArray(p.room_photos) ? p.room_photos.filter(Boolean) : []));
-  mountSlideshow($("#intro-art"), homeRoomPhotos, "A piece from the collection, in a home");
+  // Each photo is labeled with its piece's name, linking to that piece,
+  // since the slideshow mixes photos from several different pieces.
+  const homeRoomPhotos = [], homeRoomLabels = [];
+  glimpse.forEach(p => {
+    const n = ARTWORKS.indexOf(p) + 1;
+    (Array.isArray(p.room_photos) ? p.room_photos.filter(Boolean) : []).forEach(src => {
+      homeRoomPhotos.push(src);
+      homeRoomLabels.push({ title: p.title, n });
+    });
+  });
+  mountSlideshow($("#intro-art"), homeRoomPhotos, "A piece from the collection, in a home", homeRoomLabels);
 
   $("#glimpse").innerHTML = glimpse.map((p, i) => {
     const n = ARTWORKS.indexOf(p) + 1;
@@ -236,20 +262,25 @@ function mountUpcomingCarousel() {
   };
 }
 
-/* ---------- past shows: mobile-only one-at-a-time carousel ----------
-   Desktop keeps the full grid (.past-item is display:contents there, so
-   it's invisible to the grid). Below the 860px breakpoint only one
-   .past-item is shown at a time; the prev/next buttons overlay the photo,
-   same as the room-photo slideshow. */
+/* ---------- past shows: windowed carousel ----------
+   Mobile (<=860px): one .past-item visible at a time, prev/next buttons
+   overlay the photo, same as the room-photo slideshow.
+   Desktop (>860px): three .past-item visible at a time (a sliding window
+   of 3, not paging by 3), with a single prev/next pair below the row —
+   only shown once there are more than 3 past shows to scroll through. */
 function mountPastCarousel() {
   const container = $("#past");
   const items = [...container.querySelectorAll(".past-item")];
   if (!items.length) return;
+  const isDesktop = () => !matchMedia("(max-width:860px)").matches;
   let idx = 0;
   function show(i) {
-    idx = i;
-    items.forEach((item, ii) => item.classList.toggle("active", ii === idx));
+    const windowSize = isDesktop() ? Math.min(3, items.length) : 1;
+    const maxIdx = Math.max(0, items.length - windowSize);
+    idx = Math.min(Math.max(0, i), maxIdx);
+    items.forEach((item, ii) => item.classList.toggle("active", ii >= idx && ii < idx + windowSize));
   }
+  function step(dir) { show(idx + dir); }
   show(0);
   container.onclick = e => {
     const prev = e.target.closest(".past-nav.prev");
@@ -257,8 +288,11 @@ function mountPastCarousel() {
     if (!prev && !next) return;
     e.preventDefault();
     e.stopPropagation();
-    show(prev ? Math.max(0, idx - 1) : Math.min(items.length - 1, idx + 1));
+    step(prev ? -1 : 1);
   };
+  $("#past-rail-nav").classList.toggle("show", items.length > 3);
+  $("#past-rail-prev").onclick = () => step(-1);
+  $("#past-rail-next").onclick = () => step(1);
 }
 
 /* ---------- show detail ---------- */

@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=74">
+<link rel="stylesheet" href="styles.css?v=79">
 </head>
 <body>
 
@@ -129,15 +129,17 @@
   <!-- 2 · INTRO -->
   <section id="intro">
     <div class="crumbs small intro-crumbs"><span>Art</span><span>Sculpture</span><span>Reclaimed wood</span></div>
-    <div class="intro-art" id="intro-art"></div>
-    <div class="intro-copy">
-      <div class="intro-head">
-        <span class="rule"></span>
-        <h2>EKHO</h2>
-      </div>
-      <div class="intro-body">
-        <p class="philo" id="philo-1"></p>
-        <div class="philo-2" id="philo-2"></div>
+    <div class="intro-row">
+      <div class="intro-art" id="intro-art"></div>
+      <div class="intro-copy">
+        <div class="intro-head">
+          <span class="rule"></span>
+          <h2>EKHO</h2>
+        </div>
+        <div class="intro-body">
+          <p class="philo" id="philo-1"></p>
+          <div class="philo-2" id="philo-2"></div>
+        </div>
       </div>
     </div>
     <div class="glimpse">
@@ -167,7 +169,17 @@
     </div>
     <div id="upcoming-wrap"></div>
     <div class="sub" id="past-wrap" hidden><span class="small">Past shows</span><span class="rule"></span></div>
-    <div class="past" id="past"></div>
+    <div class="past-rail">
+      <div class="past" id="past"></div>
+      <div class="past-rail-nav" id="past-rail-nav">
+        <button type="button" class="rail-btn prev" id="past-rail-prev" aria-label="Previous past shows">
+          <svg viewBox="0 0 22 10" fill="none" stroke="currentColor"><path d="M0 5h20M16 1l4 4-4 4"/></svg>
+        </button>
+        <button type="button" class="rail-btn next" id="past-rail-next" aria-label="Next past shows">
+          <svg viewBox="0 0 22 10" fill="none" stroke="currentColor"><path d="M0 5h20M16 1l4 4-4 4"/></svg>
+        </button>
+      </div>
+    </div>
     <div class="past-foot" id="past-foot" hidden>
       <button class="cta" style="margin:0" data-go="shows-all">View all shows
         <svg viewBox="0 0 22 10" fill="none" stroke="currentColor"><path d="M0 5h20M16 1l4 4-4 4"/></svg></button>
@@ -315,6 +327,6 @@
   </div>
 </div>
 
-<script src="script.js?v=74"></script>
+<script src="script.js?v=79"></script>
 </body>
 </html>
