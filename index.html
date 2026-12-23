@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=59">
+<link rel="stylesheet" href="styles.css?v=69">
 </head>
 <body>
 
@@ -40,7 +40,7 @@
   <div style="position:relative;z-index:2;font-size:clamp(34px,7.4vw,92px);font-weight:200;letter-spacing:.9em;margin-right:-.9em;color:#efe7dc">EKHO</div>
   <div style="position:relative;z-index:2;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:rgba(239,231,220,.55)">Site under construction</div>
   <form id="site-gate-form" style="position:relative;z-index:2;display:flex;gap:10px;margin-top:10px">
-    <input id="site-gate-input" type="password" inputmode="numeric" placeholder="Access code" autocomplete="off" style="background:rgba(0,0,0,.35);border:1px solid rgba(239,231,220,.4);color:#efe7dc;padding:12px 16px;font-size:14px;letter-spacing:.1em;outline:none;font-family:inherit">
+    <input id="site-gate-input" type="password" inputmode="numeric" placeholder="Access code" autocomplete="off" style="background:rgba(0,0,0,.35);border:1px solid rgba(239,231,220,.4);color:#efe7dc;padding:12px 16px;font-size:16px;letter-spacing:.1em;outline:none;font-family:inherit">
     <button type="submit" style="background:rgba(0,0,0,.35);border:1px solid rgba(239,231,220,.6);color:#efe7dc;padding:12px 20px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;font-family:inherit">Enter</button>
   </form>
   <div id="site-gate-error" style="position:relative;z-index:2;font-size:12px;color:#c0564a;visibility:hidden">Incorrect code</div>
@@ -54,11 +54,21 @@
   if (/(invite_token|recovery_token|confirmation_token|email_change_token)=/.test(location.hash)) { gate.remove(); return; }
   if (sessionStorage.getItem("ekho-gate-ok") === "1") { gate.remove(); }
   else {
+    // Block the page behind the gate from scrolling — otherwise it can
+    // scroll while the gate is up, which on mobile causes the fixed
+    // overlay to jump/flicker as the browser chrome shows and hides.
+    // overflow:hidden alone is unreliable on iOS Safari for blocking a
+    // finger-drag scroll, so also swallow touchmove directly.
+    document.documentElement.classList.add("gate-locked");
+    function blockTouchScroll(e){ if (e.target === gate || gate.contains(e.target)) { if (e.target.closest("input, textarea")) return; e.preventDefault(); } }
+    document.addEventListener("touchmove", blockTouchScroll, { passive: false });
     document.getElementById("site-gate-form").addEventListener("submit", function(e){
       e.preventDefault();
       var val = document.getElementById("site-gate-input").value.trim();
       if (val === CODE) {
         sessionStorage.setItem("ekho-gate-ok", "1");
+        document.documentElement.classList.remove("gate-locked");
+        document.removeEventListener("touchmove", blockTouchScroll);
         gate.remove();
       } else {
         document.getElementById("site-gate-error").style.visibility = "visible";
@@ -97,7 +107,7 @@
   <ul>
     <li><button data-go="works">Works</button></li>
     <li><button data-go="artist">About</button></li>
-    <li><button data-go="shows">Shows</button></li>
+    <li><button data-go="shows-all">Shows</button></li>
     <li><button data-go="contact">Contact<span class="dot"></span></button></li>
   </ul>
 </nav>
@@ -300,6 +310,6 @@
   </div>
 </div>
 
-<script src="script.js?v=59"></script>
+<script src="script.js?v=69"></script>
 </body>
 </html>

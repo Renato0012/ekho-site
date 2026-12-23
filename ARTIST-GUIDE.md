@@ -3,6 +3,14 @@
 Everything on ekhostudio.co — your pieces, your bio, your shows, your
 contact info — lives in one place you control. No code, nothing to install.
 
+## The "Site under construction" screen
+
+While the site isn't public yet, visitors see an access-code screen before
+anything else. The code is **2345**. Use it yourself to preview the site,
+and share it with anyone you want to see it early (a gallery, a client).
+This screen is separate from the CMS login below — it doesn't affect your
+ability to log in and edit content.
+
 ## Logging in
 
 1. Go to **ekhostudio.co/admin**
@@ -40,6 +48,15 @@ ready to add a replacement yet): open it and turn on **Hide this piece**,
 then Publish. It disappears from the live site but stays saved, so you can
 turn it back on later.
 
+### Choosing your 4 home page pieces
+
+Near the bottom of each piece is **Feature on home page**. Turn this on for
+exactly 4 pieces across your whole collection, and those are the 4 shown in
+the highlight row on the home page (and in the slideshow above it). If you
+turn it on for more than 4, only the first 4 in your Pieces list are used;
+if fewer than 4 are turned on, the site fills in the rest automatically so
+the home page is never empty — but for full control, keep exactly 4 checked.
+
 ### Adding a room photo
 
 Below the main photo fields, there are two optional fields: **Room photo**
@@ -60,6 +77,16 @@ blank if you don't have one — the site just won't show that section.
 5. Same as artworks: drag to reorder, or turn on **Hide this show** to pull
    it down temporarily.
 6. **Save**, then **Publish**.
+
+Status is always set by hand — the site never changes it for you based on
+the date. If a show's dates have passed, come back and change its Status to
+**Past** yourself (and if you'd like, add a few photos from the show to its
+**Gallery photos** field at the same time).
+
+**More than one Upcoming show at once:** the featured block shows one show
+at a time, with arrows over the photo so a visitor can click through to the
+others — you don't need to pick a single one to highlight, just mark all of
+them Upcoming (or On view now) and the site handles the rest.
 
 ## Editing your bio, photos, or contact info
 

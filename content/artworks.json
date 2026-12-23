@@ -11,6 +11,7 @@
         "/images/uploads/room-amber-turquoise.jpg"
       ],
       "room_caption": "Continuum IX in a private residence",
+      "featured_home": false,
       "hidden": false
     },
     {
@@ -26,6 +27,7 @@
         "/images/uploads/room-red-framed-2.jpg"
       ],
       "room_caption": "Continuum VIII in a private residence",
+      "featured_home": true,
       "hidden": false
     },
     {
@@ -40,6 +42,7 @@
         "/images/uploads/room-living-b.jpg"
       ],
       "room_caption": "Continuum VII in a private residence",
+      "featured_home": false,
       "hidden": false
     },
     {
@@ -54,6 +57,7 @@
         "/images/uploads/room-living-a.jpg"
       ],
       "room_caption": "Continuum VI in a private residence",
+      "featured_home": false,
       "hidden": false
     },
     {
@@ -68,6 +72,7 @@
         "/images/uploads/room-living-b.jpg"
       ],
       "room_caption": "Continuum V in a private residence",
+      "featured_home": false,
       "hidden": false
     },
     {
@@ -83,6 +88,7 @@
         "/images/uploads/room-bone-walnut-2.jpg"
       ],
       "room_caption": "Continuum IV in a private residence",
+      "featured_home": true,
       "hidden": false
     },
     {
@@ -97,6 +103,7 @@
         "/images/uploads/room-red-column.jpg"
       ],
       "room_caption": "Continuum III in a private residence",
+      "featured_home": true,
       "hidden": false
     },
     {
@@ -112,6 +119,7 @@
         "/images/uploads/room-purple-wave-2.jpg"
       ],
       "room_caption": "Continuum II in a private residence",
+      "featured_home": false,
       "hidden": false
     },
     {
@@ -127,6 +135,7 @@
         "/images/uploads/room-blue-wave-2.jpg"
       ],
       "room_caption": "Continuum I in a private residence",
+      "featured_home": true,
       "hidden": false
     },
     {
@@ -138,6 +147,7 @@
       "description": "",
       "room_photos": [],
       "room_caption": "",
+      "featured_home": false,
       "hidden": true
     },
     {
@@ -149,6 +159,7 @@
       "description": "",
       "room_photos": [],
       "room_caption": "",
+      "featured_home": false,
       "hidden": true
     },
     {
@@ -160,6 +171,7 @@
       "description": "",
       "room_photos": [],
       "room_caption": "",
+      "featured_home": false,
       "hidden": true
     },
     {
@@ -171,6 +183,7 @@
       "description": "",
       "room_photos": [],
       "room_caption": "",
+      "featured_home": false,
       "hidden": true
     }
   ]

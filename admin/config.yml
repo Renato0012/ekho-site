@@ -9,7 +9,7 @@ public_folder: "/images/uploads"
 
 site_url: https://ekhostudio.co
 display_url: https://ekhostudio.co
-logo_url: /images/uploads/portrait-studio.png
+logo_url: /images/uploads/portrait-studio-v3.png
 
 locale: "en"
 
@@ -68,6 +68,7 @@ collections:
                 hint: "Photos of the piece in a living space, shown at the bottom of the piece's page. Add as many as you'd like — with more than one, they'll auto-advance every 5 seconds."
                 field: { label: "Photo", name: "image", widget: "image" }
               - { label: "Room photo caption (optional)", name: "room_caption", widget: "string", required: false, hint: "Shown under the room photo(s). One caption for the whole set." }
+              - { label: "Feature on home page", name: "featured_home", widget: "boolean", default: false, hint: "Shown in the 4-piece highlight row on the home page. Pick exactly 4 across all your pieces for the best layout — pick more and only the first 4 (in this list's order) are used; pick fewer than 4 and other pieces fill in the rest automatically." }
               - { label: "Hide this piece", name: "hidden", widget: "boolean", default: false, hint: "Turn on to take this piece off the live site without deleting it." }
 
   - name: "shows"

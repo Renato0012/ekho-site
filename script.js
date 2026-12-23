@@ -110,12 +110,13 @@ function renderHomeIntro() {
   $("#philo-1").textContent = ABOUT.philosophy || "";
   $("#philo-2").innerHTML = nl2br(ABOUT.philosophy_2 || "");
 
-  // Curated order for the home page preview row — independent of the
-  // Works grid's own ordering. Falls back to the first 4 pieces if any
-  // of these titles aren't found (e.g. renamed via the CMS).
-  const FEATURED_TITLES = ["Continuum VIII", "Continuum III", "Continuum IV", "Continuum I"];
-  let glimpse = FEATURED_TITLES.map(t => ARTWORKS.find(p => p.title === t)).filter(Boolean);
-  if (glimpse.length < 4) glimpse = ARTWORKS.slice(0, 4);
+  // Home page preview row — driven by each piece's "Feature on home page"
+  // checkbox in the CMS. More than 4 checked: only the first 4 (in Pieces
+  // list order) are used. Fewer than 4: other pieces fill the rest.
+  let glimpse = ARTWORKS.filter(p => p.featured_home).slice(0, 4);
+  if (glimpse.length < 4) {
+    glimpse = glimpse.concat(ARTWORKS.filter(p => !glimpse.includes(p))).slice(0, 4);
+  }
 
   // Home hero art: a slideshow of the featured pieces in a room, not
   // the artist's own portrait — gives a sense of the work in a home.
@@ -149,12 +150,17 @@ function renderShows() {
   const past = SHOWS.filter(s => !/upcoming|on view/i.test(s.status || ""));
 
   const upcomingWrap = $("#upcoming-wrap");
+  const featureArrow = `<svg viewBox="0 0 22 10" fill="none" stroke="currentColor"><path d="M0 5h20M16 1l4 4-4 4"/></svg>`;
   if (featured.length) {
     upcomingWrap.innerHTML = featured.map(s => {
       const n = SHOWS.indexOf(s) + 1;
       return `
       <div class="feature">
-        ${stage(s.photo, `${s.title} — exhibition photo`)}
+        <div class="stage">
+          <img src="${esc(s.photo)}" alt="${esc(s.title)} — exhibition photo" loading="lazy">
+          ${featured.length > 1 ? `<button type="button" class="room-nav feature-nav prev" aria-label="Previous upcoming show">${featureArrow}</button>
+          <button type="button" class="room-nav feature-nav next" aria-label="Next upcoming show">${featureArrow}</button>` : ""}
+        </div>
         <div>
           <span class="small">${esc(s.status)}</span><span class="rule" style="margin-top:18px"></span>
           <h3>${esc(s.title)}</h3>
@@ -165,6 +171,7 @@ function renderShows() {
         </div>
       </div>`;
     }).join("");
+    mountUpcomingCarousel();
   } else {
     upcomingWrap.innerHTML = "";
   }
@@ -201,6 +208,31 @@ function renderShows() {
       <p>${esc(s.type)}${s.type ? "<br>" : ""}${esc(s.dates)}${s.city ? "<br>" + esc(s.city) : ""}</p>
     </a>`;
   }).join("");
+}
+
+/* ---------- upcoming shows: one-at-a-time carousel (all breakpoints) ----------
+   When there's more than one "Upcoming"/"On view" show, only one .feature
+   is shown at a time with prev/next arrows over the photo, same pattern
+   as the past-shows carousel below. With a single upcoming show, nothing
+   changes from before. */
+function mountUpcomingCarousel() {
+  const container = $("#upcoming-wrap");
+  const items = [...container.querySelectorAll(".feature")];
+  if (!items.length) return;
+  let idx = 0;
+  function show(i) {
+    idx = i;
+    items.forEach((item, ii) => item.classList.toggle("active", ii === idx));
+  }
+  show(0);
+  container.onclick = e => {
+    const prev = e.target.closest(".feature-nav.prev");
+    const next = e.target.closest(".feature-nav.next");
+    if (!prev && !next) return;
+    e.preventDefault();
+    e.stopPropagation();
+    show(prev ? Math.max(0, idx - 1) : Math.min(items.length - 1, idx + 1));
+  };
 }
 
 /* ---------- past shows: mobile-only one-at-a-time carousel ----------
@@ -375,7 +407,7 @@ function route() {
     s.setAttribute("aria-hidden", !on);
   });
   document.body.classList.toggle("locked", !!open);
-  setActive(open === art ? "artist" : (open === wk || open === wks) ? "works" : (open === sh || open === shAll) ? "shows" : null);
+  setActive(open === art ? "artist" : (open === wk || open === wks) ? "works" : (open === sh || open === shAll) ? "shows-all" : null);
 }
 window.addEventListener("hashchange", route);
 
@@ -408,7 +440,21 @@ function spy() {
   if (forced) return;
   const y = innerHeight * 0.45;
   let act = null;
-  for (const id of ["intro", "works", "shows", "contact"]) {
+
+  // The home intro section reads as two nav items as you scroll through
+  // it: the slideshow through the four-piece preview is "Works", and the
+  // Meet the Artist block at the bottom is "About" — even though About's
+  // own page is a separate sheet reached by clicking the nav link.
+  const introEl = document.getElementById("intro");
+  if (introEl) {
+    const r = introEl.getBoundingClientRect();
+    if (r.top < y && r.bottom > y) {
+      const meetArtist = document.querySelector(".meet-artist");
+      act = (meetArtist && meetArtist.getBoundingClientRect().top < y) ? "artist" : "works";
+    }
+  }
+
+  for (const id of ["shows", "contact"]) {
     const el = document.getElementById(id);
     if (!el) continue;
     if (el.classList.contains("sheet") && !el.classList.contains("open")) continue;
@@ -416,6 +462,9 @@ function spy() {
     if (r.top < y && r.bottom > y) act = id;
   }
   if (act === "shows" && document.getElementById("contact").getBoundingClientRect().top < y) act = "contact";
+  // The nav's Shows button now points at the shows-all catalog route,
+  // but scroll-spy still tracks the inline #shows section by its own id.
+  if (act === "shows") act = "shows-all";
   navBtns.forEach(b => b.classList.toggle("on", b.dataset.go === act));
 }
 addEventListener("scroll", spy, { passive: true });
