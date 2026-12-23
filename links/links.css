@@ -1,0 +1,30 @@
+/* ---------- EKHO connect / business-card landing page ----------
+   One screen: the homepage's glow hero as a full-bleed background,
+   with the EKHO mark + link buttons centered on top of it. Reuses
+   #home/#flutes/.glass/.vignette and the type system from the main
+   site's styles.css — this file only adds the overlaid content. */
+
+body{overflow-x:hidden}
+
+.card-content{position:relative;z-index:2;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(28px,5svh,48px);padding:40px var(--pad)}
+
+.card-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.card-head h1{font-size:clamp(40px,9vw,64px);font-weight:200;letter-spacing:.5em;margin-right:-.5em;color:var(--bone)}
+.card-sub{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:rgba(239,231,220,.72)}
+
+.link-list{width:100%;max-width:380px;display:grid;gap:12px}
+.link-btn{display:flex;align-items:center;justify-content:space-between;gap:18px;border:1px solid rgba(239,231,220,.45);padding:17px 22px;font-size:12px;letter-spacing:.26em;text-transform:uppercase;font-weight:400;color:var(--bone);background:rgba(0,0,0,.18);backdrop-filter:blur(2px);transition:background .35s,color .35s,border-color .35s}
+.link-btn svg{width:18px;height:8px;flex:none;transition:transform .4s var(--ease)}
+.link-btn:hover{background:var(--bone);color:#000;border-color:var(--bone)}
+.link-btn:hover svg{transform:translateX(6px)}
+
+.links-foot{display:flex;align-items:center;gap:16px;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--ash)}
+.links-foot .mark{font-size:13px;color:var(--bone)}
+.links-foot i{display:block;width:36px;height:1px;background:var(--bone);opacity:.5}
+
+@media (max-height:720px),(max-width:360px){
+  .card-content{gap:20px;padding:28px var(--pad)}
+  .card-head h1{font-size:clamp(32px,9vw,48px)}
+  .link-list{gap:9px}
+  .link-btn{padding:13px 18px;font-size:11px}
+}
