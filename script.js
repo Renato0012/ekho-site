@@ -126,6 +126,9 @@ function renderHomeIntro() {
     const n = ARTWORKS.indexOf(p) + 1;
     return `<button data-go="work-${n}" aria-label="${esc(p.title)}">${stage(p.photo, p.title)}</button>`;
   }).join("");
+
+  $("#meet-artist-photo").innerHTML = stage(ABOUT.intro_photo, ABOUT.artist_name || "The artist");
+  $("#meet-artist-name").innerHTML = esc(ABOUT.artist_name || "").replace(/\n/g, " ");
 }
 
 /* ---------- works ---------- */
@@ -771,10 +774,12 @@ loadContent().catch(err => {
   let items = [], ticking = false;
   function refresh() { items = [...document.querySelectorAll(".glimpse-row button")]; }
   function update() {
-    // Narrower screens keep 4-across at smaller gaps, so cap the growth
-    // tighter there to avoid pieces overlapping at full scale.
+    // Below 600px the row is two columns with generous row-gap, so each
+    // piece can grow from small up to its true full size with no risk of
+    // overlapping a neighbor. Wider (4-across) layouts keep growth more
+    // modest to avoid pieces colliding.
     const narrow = innerWidth < 600;
-    const MIN_SCALE = narrow ? 0.85 : 0.7, MAX_SCALE = narrow ? 1.1 : 1.3;
+    const MIN_SCALE = narrow ? 0.45 : 0.65, MAX_SCALE = narrow ? 1.0 : 1.25;
     const vh = innerHeight;
     const start = vh, end = vh * 0.55;
     for (const el of items) {
