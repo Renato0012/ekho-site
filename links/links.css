@@ -18,13 +18,16 @@ body{overflow-x:hidden}
 .link-btn:hover{background:var(--bone);color:#000;border-color:var(--bone)}
 .link-btn:hover svg{transform:translateX(6px)}
 
-.links-foot{display:flex;align-items:center;gap:16px;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--ash)}
-.links-foot .mark{font-size:13px;color:var(--bone)}
-.links-foot i{display:block;width:36px;height:1px;background:var(--bone);opacity:.5}
+.links-foot{display:flex;flex-direction:column;align-items:center;gap:8px;max-width:340px;text-align:center}
+.links-foot .foot-mark{font-size:13px;letter-spacing:.5em;margin-right:-.5em;color:var(--bone)}
+.links-foot .foot-line{font-family:var(--sans);font-weight:300;font-size:13px;line-height:1.5;color:rgba(239,231,220,.8)}
+.links-foot .foot-question{font-family:var(--sans);font-weight:400;font-size:13px;letter-spacing:.03em;color:var(--bone)}
 
 @media (max-height:720px),(max-width:360px){
   .card-content{gap:20px;padding:28px var(--pad)}
   .card-head h1{font-size:clamp(32px,9vw,48px)}
   .link-list{gap:9px}
   .link-btn{padding:13px 18px;font-size:11px}
+  .links-foot{gap:6px}
+  .links-foot .foot-line,.links-foot .foot-question{font-size:12px}
 }

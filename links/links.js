@@ -344,4 +344,3 @@ function mountEkhoGlow(canvas, options) {
 }
 
 mountEkhoGlow($("#flutes"));
-$("#year").textContent = new Date().getFullYear();
