@@ -112,7 +112,7 @@ section.page{position:relative;padding:70px var(--pad) 100px}
 /* ---------- 6 shows + contact ---------- */
 .feature{display:grid;grid-template-columns:1.45fr 1fr;gap:clamp(30px,5vw,70px);align-items:center;padding-bottom:70px;border-bottom:1px solid var(--line)}
 .feature .stage{display:block;width:100%;aspect-ratio:551/284;overflow:hidden}
-.feature img{width:100%;height:100%;aspect-ratio:551/284;object-fit:cover}
+.feature img{width:100%;height:100%;aspect-ratio:551/284;object-fit:contain}
 .feature h3{font-size:clamp(28px,3.2vw,40px);font-weight:300;letter-spacing:.38em;margin:28px 0 10px}
 .feature .meta{font-family:var(--serif);font-size:18px;line-height:1.6;margin-top:26px}
 .feature .meta b{font-family:var(--sans);font-weight:400;font-size:12px;letter-spacing:.24em;display:block;margin-bottom:6px}

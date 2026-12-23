@@ -1,16 +1,16 @@
 {
   "items": [
     {
-      "title": "Continuum",
+      "title": "Las Olas Art Fair",
       "status": "Upcoming",
-      "type": "Solo exhibition",
-      "dates": "Mar 14 \u2013 Apr 27, 2025",
-      "venue": "The Moore Gallery",
-      "city": "Miami, FL",
-      "photo": "/images/uploads/show-feature-continuum.jpg",
+      "type": "Juried art fair",
+      "dates": "Jan 9 \u2013 10, 2027",
+      "venue": "East Las Olas Boulevard",
+      "city": "Fort Lauderdale, FL",
+      "photo": "/images/uploads/show-las-olas-art-fair.jpg",
       "link": "",
       "hidden": false,
-      "description": "A solo presentation of the full Continuum series to date, staged together for the first time. The work traces one continuous idea through eight pieces, from the first wave carved in blue to the most recent column of hand-cut facets.",
+      "description": "EKHO joins the 39th Annual Las Olas Art Fair, a fully juried, open-air showcase of fine art along Fort Lauderdale's Las Olas Boulevard, presenting a curated selection of pieces from the Continuum series.",
       "gallery": []
     },
     {
