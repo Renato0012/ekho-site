@@ -124,7 +124,7 @@ function renderHomeIntro() {
 
   $("#glimpse").innerHTML = glimpse.map((p, i) => {
     const n = ARTWORKS.indexOf(p) + 1;
-    return `<button data-go="work-${n}" aria-label="${esc(p.title)}">${stage(p.photo, p.title)}</button>`;
+    return `<button data-go="work-${n}" aria-label="${esc(p.title)}">${stage(p.photo, p.title)}<span class="glimpse-title">${esc(p.title)}</span></button>`;
   }).join("");
 
   $("#meet-artist-photo").innerHTML = stage(ABOUT.intro_photo, ABOUT.artist_name || "The artist");
@@ -170,7 +170,29 @@ function renderShows() {
   }
 
   $("#past-wrap").hidden = past.length === 0;
+  const pastArrow = `<svg viewBox="0 0 22 10" fill="none" stroke="currentColor"><path d="M0 5h20M16 1l4 4-4 4"/></svg>`;
   $("#past").innerHTML = past.map(s => {
+    const n = SHOWS.indexOf(s) + 1;
+    return `
+    <div class="past-item">
+      <a class="past-card" href="#show-${n}" data-go="show-${n}">
+        <div class="stage">
+          <img src="${esc(s.photo)}" alt="${esc(s.title)} — exhibition photo" loading="lazy">
+          ${past.length > 1 ? `<button type="button" class="room-nav past-nav prev" aria-label="Previous show">${pastArrow}</button>
+          <button type="button" class="room-nav past-nav next" aria-label="Next show">${pastArrow}</button>` : ""}
+        </div>
+        <h4>${esc(s.title)}</h4>
+        <p>${esc(s.type)}${s.type ? "<br>" : ""}${esc(s.dates)}${s.city ? "<br>" + esc(s.city) : ""}</p>
+      </a>
+    </div>`;
+  }).join("");
+  mountPastCarousel();
+  $("#past-foot").hidden = past.length === 0;
+
+  // "View all shows" catalog — every show (upcoming and past), same card
+  // style as the past-shows list above.
+  $("#shows-all-intro").textContent = ABOUT.shows_intro || "";
+  $("#shows-all-grid").innerHTML = SHOWS.map(s => {
     const n = SHOWS.indexOf(s) + 1;
     return `
     <a class="past-card" href="#show-${n}" data-go="show-${n}">
@@ -179,6 +201,31 @@ function renderShows() {
       <p>${esc(s.type)}${s.type ? "<br>" : ""}${esc(s.dates)}${s.city ? "<br>" + esc(s.city) : ""}</p>
     </a>`;
   }).join("");
+}
+
+/* ---------- past shows: mobile-only one-at-a-time carousel ----------
+   Desktop keeps the full grid (.past-item is display:contents there, so
+   it's invisible to the grid). Below the 860px breakpoint only one
+   .past-item is shown at a time; the prev/next buttons overlay the photo,
+   same as the room-photo slideshow. */
+function mountPastCarousel() {
+  const container = $("#past");
+  const items = [...container.querySelectorAll(".past-item")];
+  if (!items.length) return;
+  let idx = 0;
+  function show(i) {
+    idx = i;
+    items.forEach((item, ii) => item.classList.toggle("active", ii === idx));
+  }
+  show(0);
+  container.onclick = e => {
+    const prev = e.target.closest(".past-nav.prev");
+    const next = e.target.closest(".past-nav.next");
+    if (!prev && !next) return;
+    e.preventDefault();
+    e.stopPropagation();
+    show(prev ? Math.max(0, idx - 1) : Math.min(items.length - 1, idx + 1));
+  };
 }
 
 /* ---------- show detail ---------- */
@@ -268,9 +315,9 @@ function go(id) {
   if (el) el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
 }
 
-// "artist" and "works" are full overlay pages, same as piece detail (work-N)
-// and show detail (show-N).
-const SHEET_ROUTES = new Set(["artist", "works"]);
+// "artist", "works" and "shows-all" are full overlay pages, same as piece
+// detail (work-N) and show detail (show-N).
+const SHEET_ROUTES = new Set(["artist", "works", "shows-all"]);
 function isSheetRoute(target) {
   return target.startsWith("work-") || target.startsWith("show-") || SHEET_ROUTES.has(target);
 }
@@ -306,10 +353,11 @@ function closeSheets(after) {
 
 function route() {
   const h = location.hash.slice(1);
-  const art = $("#artist"), wk = $("#work"), wks = $("#works"), sh = $("#show");
+  const art = $("#artist"), wk = $("#work"), wks = $("#works"), sh = $("#show"), shAll = $("#shows-all");
   let open = null;
   if (h === "artist") open = art;
   else if (h === "works") open = wks;
+  else if (h === "shows-all") open = shAll;
   const m = h.match(/^work-(\d+)$/);
   if (m) {
     showPiece(+m[1], wk.classList.contains("open"));
@@ -320,14 +368,14 @@ function route() {
     showShowDetail(+sm[1]);
     open = sh;
   }
-  [art, wk, wks, sh].forEach(s => {
+  [art, wk, wks, sh, shAll].forEach(s => {
     const on = s === open;
     if (on && !s.classList.contains("open")) s.scrollTop = 0;
     s.classList.toggle("open", on);
     s.setAttribute("aria-hidden", !on);
   });
   document.body.classList.toggle("locked", !!open);
-  setActive(open === art ? "artist" : (open === wk || open === wks) ? "works" : (open === sh) ? "shows" : null);
+  setActive(open === art ? "artist" : (open === wk || open === wks) ? "works" : (open === sh || open === shAll) ? "shows" : null);
 }
 window.addEventListener("hashchange", route);
 
