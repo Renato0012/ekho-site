@@ -168,6 +168,8 @@ footer small{margin-left:auto;font-size:10px;color:var(--ash);letter-spacing:.2e
 .detail{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:center}
 .detail .hero{position:relative;display:grid;place-items:center}
 .detail .hero img{width:auto;height:auto;max-width:min(100%,520px);max-height:66vh}
+.detail .hero .room-slides{width:100%;max-width:520px}
+.detail .hero .room-slides img{width:100%;height:100%;max-width:none;max-height:none}
 .idx{font-size:12px;letter-spacing:.3em}
 .detail h2{font-size:clamp(34px,4.2vw,56px);font-weight:200;letter-spacing:.36em;line-height:1.1;margin:22px 0 26px}
 .specs{display:grid;grid-template-columns:150px 1fr;gap:18px 20px;margin:36px 0 40px;padding-bottom:36px;border-bottom:1px solid var(--line);font-size:11px;letter-spacing:.24em;text-transform:uppercase}
@@ -175,10 +177,8 @@ footer small{margin-left:auto;font-size:10px;color:var(--ash);letter-spacing:.2e
 .detail h3{font-weight:300;font-size:18px;letter-spacing:.42em;text-transform:uppercase;margin-bottom:16px}
 .meaning{font-family:var(--serif);font-size:20px;line-height:1.62;max-width:40ch}
 .inquire{margin-top:34px}
-.room{margin-top:80px;margin-bottom:60px}
-.room img{width:100%}
 .room-slides{position:relative;width:100%;aspect-ratio:3/2;overflow:hidden}
-.room-slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s var(--ease)}
+.room-slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity 1.4s var(--ease)}
 .room-slides img.active{opacity:1}
 .room-nav{position:absolute;top:50%;z-index:2;width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.4);border:1px solid rgba(239,231,220,.4);border-radius:50%;color:var(--bone);cursor:pointer;transition:background .3s,border-color .3s;transform:translateY(-50%)}
 .room-nav:hover{background:rgba(0,0,0,.65);border-color:var(--bone)}
@@ -186,7 +186,6 @@ footer small{margin-left:auto;font-size:10px;color:var(--ash);letter-spacing:.2e
 .room-nav.prev{left:16px}
 .room-nav.prev svg{transform:scaleX(-1)}
 .room-nav.next{right:16px}
-.room figcaption{font-family:var(--serif);font-style:italic;color:var(--ash);margin-top:14px;font-size:16px}
 .show-gallery{margin-top:60px}
 .pager{display:flex;justify-content:space-between;align-items:center;margin-top:70px;padding-top:34px;border-top:1px solid var(--line)}
 .pager button{display:flex;align-items:center;gap:16px;font-size:11px;letter-spacing:.32em;text-transform:uppercase;font-weight:400}

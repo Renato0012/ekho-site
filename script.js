@@ -222,7 +222,10 @@ function showPiece(n, animate) {
   n = Math.min(ARTWORKS.length, Math.max(1, n));
   cur = n;
   const p = ARTWORKS[n - 1];
-  $("#d-hero").innerHTML = stage(p.photo, p.title) + `<span class="ai-note">Generated with AI</span>`;
+  const roomPhotos = Array.isArray(p.room_photos) ? p.room_photos.filter(Boolean) : [];
+  const heroSlides = [p.photo, ...roomPhotos].filter(Boolean);
+  mountSlideshow($("#d-hero"), heroSlides, p.title);
+  $("#d-hero").insertAdjacentHTML("beforeend", `<span class="ai-note">Generated with AI</span>`);
   $("#d-idx").textContent = String(n).padStart(2, "0") + " / " + String(ARTWORKS.length).padStart(2, "0");
   $("#d-title").textContent = p.title;
   $("#d-dim").textContent = p.dimensions || "";
@@ -232,11 +235,6 @@ function showPiece(n, animate) {
   $("#d-price").hidden = !p.price;
   $("#d-price").textContent = p.price || "";
   $("#d-mean").textContent = p.description || "";
-
-  const roomPhotos = Array.isArray(p.room_photos) ? p.room_photos.filter(Boolean) : [];
-  $("#d-room").hidden = roomPhotos.length === 0;
-  mountSlideshow($("#d-room-photo"), roomPhotos, `${p.title} in a room`);
-  $("#d-room-caption").textContent = p.room_caption || "";
 
   $("#d-ask").onclick = e => {
     e.preventDefault();
