@@ -109,7 +109,6 @@ function renderAbout() {
 function renderHomeIntro() {
   $("#philo-1").textContent = ABOUT.philosophy || "";
   $("#philo-2").innerHTML = nl2br(ABOUT.philosophy_2 || "");
-  $("#intro-art").innerHTML = stage(ABOUT.intro_photo, ABOUT.artist_name || "Featured piece");
 
   // Curated order for the home page preview row — independent of the
   // Works grid's own ordering. Falls back to the first 4 pieces if any
@@ -117,6 +116,12 @@ function renderHomeIntro() {
   const FEATURED_TITLES = ["Continuum VIII", "Continuum III", "Continuum IV", "Continuum I"];
   let glimpse = FEATURED_TITLES.map(t => ARTWORKS.find(p => p.title === t)).filter(Boolean);
   if (glimpse.length < 4) glimpse = ARTWORKS.slice(0, 4);
+
+  // Home hero art: a slideshow of the featured pieces in a room, not
+  // the artist's own portrait — gives a sense of the work in a home.
+  const homeRoomPhotos = glimpse.flatMap(p => (Array.isArray(p.room_photos) ? p.room_photos.filter(Boolean) : []));
+  mountSlideshow($("#intro-art"), homeRoomPhotos, "A piece from the collection, in a home");
+
   $("#glimpse").innerHTML = glimpse.map((p, i) => {
     const n = ARTWORKS.indexOf(p) + 1;
     return `<button data-go="work-${n}" aria-label="${esc(p.title)}">${stage(p.photo, p.title)}</button>`;
