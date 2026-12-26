@@ -980,8 +980,6 @@ function mountEkhoGlow(canvas, options) {
 }
 
 const ekhoGlow = mountEkhoGlow($("#flutes"));
-const gateFlutes = document.getElementById("gate-flutes");
-if (gateFlutes) mountEkhoGlow(gateFlutes);
 
 loadContent().catch(err => {
   console.error(err);
