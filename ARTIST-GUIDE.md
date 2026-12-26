@@ -59,11 +59,17 @@ the home page is never empty — but for full control, keep exactly 4 checked.
 
 ### Adding a room photo
 
-Below the main photo fields, there are two optional fields: **Room photo**
-and **Room photo caption**. Upload a photo of the piece installed in
-someone's home, write a short caption like "Continuum IX in a private
-residence," and it'll appear at the bottom of that piece's page. Leave both
-blank if you don't have one — the site just won't show that section.
+Below the main photo fields, there's **Room photos** and **Room photo
+caption**. Upload one or more photos of the piece installed in someone's
+home, write a short caption like "Continuum IX in a private residence,"
+and it'll appear at the bottom of that piece's page. Leave both blank if
+you don't have any — the site just won't show that section.
+
+Each room photo also has its own **Show in home page slideshow** checkbox.
+Turn this on for any photo you'd like cycling through the slideshow on the
+home page — pick as many or as few as you like, from any pieces, any time.
+This is separate from **Feature on home page** (the 4-piece row), so you're
+always in full control of exactly what visitors see first.
 
 ## Adding or moving a show
 

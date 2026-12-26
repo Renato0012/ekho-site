@@ -21,7 +21,7 @@ function stage(src, alt) {
 
 /* ---------- slideshow — used for piece room photos and show galleries ----------
    1 photo: static. 2+ photos: cross-fades back and forth (ping-pong,
-   not a loop) every 5s. Clicking an arrow stops the auto-advance for
+   not a loop) every 3s. Clicking an arrow stops the auto-advance for
    good. Each container tracks its own timer, so multiple slideshows
    on the page (or re-mounting the same one) never fight over one.
    `labels` is optional: one {title, n} per photo (n = piece number for
@@ -76,7 +76,7 @@ function mountSlideshow(container, photos, alt, labels) {
   }
   container.querySelector(".room-nav.prev").addEventListener("click", () => manual(-1));
   container.querySelector(".room-nav.next").addEventListener("click", () => manual(1));
-  container._slideTimer = setInterval(tick, 5000);
+  container._slideTimer = setInterval(tick, 3000);
 }
 
 async function getJSON(path) {
@@ -136,18 +136,32 @@ function renderHomeIntro() {
     glimpse = glimpse.concat(ARTWORKS.filter(p => !glimpse.includes(p))).slice(0, 4);
   }
 
-  // Home hero art: a slideshow of the featured pieces in a room, not
-  // the artist's own portrait — gives a sense of the work in a home.
-  // Each photo is labeled with its piece's name, linking to that piece,
-  // since the slideshow mixes photos from several different pieces.
-  const homeRoomPhotos = [], homeRoomLabels = [];
-  glimpse.forEach(p => {
+  // Home hero art: a slideshow of pieces in a room, not the artist's own
+  // portrait — gives a sense of the work in a home. Driven by each room
+  // photo's own "Show in home page slideshow" checkbox in the CMS, across
+  // every piece — independent of which pieces are featured above. Each
+  // photo is labeled with its piece's name, linking to that piece, since
+  // the slideshow can mix photos from several different pieces.
+  let homeRoomPhotos = [], homeRoomLabels = [];
+  ARTWORKS.forEach(p => {
     const n = ARTWORKS.indexOf(p) + 1;
-    (Array.isArray(p.room_photos) ? p.room_photos.filter(Boolean) : []).forEach(src => {
-      homeRoomPhotos.push(src);
-      homeRoomLabels.push({ title: p.title, n });
+    (Array.isArray(p.room_photos) ? p.room_photos : []).forEach(rp => {
+      if (rp && rp.image && rp.home_slideshow) {
+        homeRoomPhotos.push(rp.image);
+        homeRoomLabels.push({ title: p.title, n });
+      }
     });
   });
+  // Nothing picked yet (e.g. brand new setup): fall back to the featured
+  // pieces' room photos so the home page is never left without a hero.
+  if (!homeRoomPhotos.length) {
+    glimpse.forEach(p => {
+      const n = ARTWORKS.indexOf(p) + 1;
+      (Array.isArray(p.room_photos) ? p.room_photos : []).forEach(rp => {
+        if (rp && rp.image) { homeRoomPhotos.push(rp.image); homeRoomLabels.push({ title: p.title, n }); }
+      });
+    });
+  }
   mountSlideshow($("#intro-art"), homeRoomPhotos, "A piece from the collection, in a home", homeRoomLabels);
 
   $("#glimpse").innerHTML = glimpse.map((p, i) => {
@@ -344,10 +358,9 @@ function showPiece(n, animate) {
   n = Math.min(ARTWORKS.length, Math.max(1, n));
   cur = n;
   const p = ARTWORKS[n - 1];
-  const roomPhotos = Array.isArray(p.room_photos) ? p.room_photos.filter(Boolean) : [];
+  const roomPhotos = Array.isArray(p.room_photos) ? p.room_photos.map(rp => rp && rp.image).filter(Boolean) : [];
   const heroSlides = [p.photo, ...roomPhotos].filter(Boolean);
   mountSlideshow($("#d-hero"), heroSlides, p.title);
-  $("#d-hero").insertAdjacentHTML("beforeend", `<span class="ai-note">Generated with AI</span>`);
   $("#d-idx").textContent = String(n).padStart(2, "0") + " / " + String(ARTWORKS.length).padStart(2, "0");
   $("#d-title").textContent = p.title;
   $("#d-dim").textContent = p.dimensions || "";

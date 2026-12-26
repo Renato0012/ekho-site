@@ -65,8 +65,10 @@ collections:
                 name: "room_photos"
                 widget: "list"
                 required: false
-                hint: "Photos of the piece in a living space, shown at the bottom of the piece's page. Add as many as you'd like — with more than one, they'll auto-advance every 5 seconds."
-                field: { label: "Photo", name: "image", widget: "image" }
+                hint: "Photos of the piece in a living space, shown at the bottom of the piece's page. Add as many as you'd like — with more than one, they'll auto-advance every 3 seconds."
+                fields:
+                  - { label: "Photo", name: "image", widget: "image" }
+                  - { label: "Show in home page slideshow", name: "home_slideshow", widget: "boolean", default: false, hint: "Turn on to include this photo in the slideshow on the home page. Pick as many or as few as you'd like, across any pieces — this is independent of \"Feature on home page\" above." }
               - { label: "Room photo caption (optional)", name: "room_caption", widget: "string", required: false, hint: "Shown under the room photo(s). One caption for the whole set." }
               - { label: "Feature on home page", name: "featured_home", widget: "boolean", default: false, hint: "Shown in the 4-piece highlight row on the home page. Pick exactly 4 across all your pieces for the best layout — pick more and only the first 4 (in this list's order) are used; pick fewer than 4 and other pieces fill in the rest automatically." }
               - { label: "Hide this piece", name: "hidden", widget: "boolean", default: false, hint: "Turn on to take this piece off the live site without deleting it." }

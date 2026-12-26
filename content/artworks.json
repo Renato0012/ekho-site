@@ -8,7 +8,10 @@
       "year": "",
       "description": "",
       "room_photos": [
-        "/images/uploads/room-amber-turquoise.jpg"
+        {
+          "image": "/images/uploads/room-amber-turquoise.jpg",
+          "home_slideshow": true
+        }
       ],
       "room_caption": "Continuum IX in a private residence",
       "featured_home": false,
@@ -23,8 +26,14 @@
       "price": "$3,800",
       "description": "Set inside its own aluminum frame, like a window onto something still moving. The surface folds the way fabric does under pressure.",
       "room_photos": [
-        "/images/uploads/room-red-framed.jpg",
-        "/images/uploads/room-red-framed-2.jpg"
+        {
+          "image": "/images/uploads/room-red-framed.jpg",
+          "home_slideshow": true
+        },
+        {
+          "image": "/images/uploads/room-red-framed-2.jpg",
+          "home_slideshow": true
+        }
       ],
       "room_caption": "Continuum VIII in a private residence",
       "featured_home": true,
@@ -39,7 +48,10 @@
       "price": "$3,000",
       "description": "A horizon line broken into shards and rebuilt flat. The darkest piece in the collection, read almost entirely by its own shadow.",
       "room_photos": [
-        "/images/uploads/room-living-b.jpg"
+        {
+          "image": "/images/uploads/room-living-b.jpg",
+          "home_slideshow": true
+        }
       ],
       "room_caption": "Continuum VII in a private residence",
       "featured_home": false,
@@ -54,7 +66,10 @@
       "price": "$950",
       "description": "A grid with something missing from its center. The absence is as deliberate as everything that surrounds it.",
       "room_photos": [
-        "/images/uploads/room-living-a.jpg"
+        {
+          "image": "/images/uploads/room-living-a.jpg",
+          "home_slideshow": true
+        }
       ],
       "room_caption": "Continuum VI in a private residence",
       "featured_home": false,
@@ -69,7 +84,10 @@
       "price": "$950",
       "description": "The bone-white counterpart to Continuum VI. Where the dark grid hides its break, this one shows the fracture in full light.",
       "room_photos": [
-        "/images/uploads/room-living-b.jpg"
+        {
+          "image": "/images/uploads/room-living-b.jpg",
+          "home_slideshow": true
+        }
       ],
       "room_caption": "Continuum V in a private residence",
       "featured_home": false,
@@ -84,8 +102,14 @@
       "price": "$2,000",
       "description": "A single uncarved strip of walnut runs through an otherwise bone-white grid, left raw on purpose, a reminder of what the material looked like before.",
       "room_photos": [
-        "/images/uploads/room-bone-walnut.jpg",
-        "/images/uploads/room-bone-walnut-2.jpg"
+        {
+          "image": "/images/uploads/room-bone-walnut.jpg",
+          "home_slideshow": true
+        },
+        {
+          "image": "/images/uploads/room-bone-walnut-2.jpg",
+          "home_slideshow": true
+        }
       ],
       "room_caption": "Continuum IV in a private residence",
       "featured_home": true,
@@ -100,7 +124,10 @@
       "price": "$4,000",
       "description": "Heat held in a column. Hand-carved facets in red, orange, and burnt gold, with a single raw edge left exposed at the top.",
       "room_photos": [
-        "/images/uploads/room-red-column.jpg"
+        {
+          "image": "/images/uploads/room-red-column.jpg",
+          "home_slideshow": true
+        }
       ],
       "room_caption": "Continuum III in a private residence",
       "featured_home": true,
@@ -115,8 +142,14 @@
       "price": "$3,500",
       "description": "Dusk carved into a grid of twenty-four tiles. The second piece in the series, and the first to use color as current rather than surface.",
       "room_photos": [
-        "/images/uploads/room-purple-wave.jpg",
-        "/images/uploads/room-purple-wave-2.jpg"
+        {
+          "image": "/images/uploads/room-purple-wave.jpg",
+          "home_slideshow": true
+        },
+        {
+          "image": "/images/uploads/room-purple-wave-2.jpg",
+          "home_slideshow": true
+        }
       ],
       "room_caption": "Continuum II in a private residence",
       "featured_home": false,
@@ -131,8 +164,14 @@
       "price": "$3,500",
       "description": "The first piece in the Continuum series. Water remembered in wood, carved so the wave only reads when every tile is together.",
       "room_photos": [
-        "/images/uploads/room-blue-wave.jpg",
-        "/images/uploads/room-blue-wave-2.jpg"
+        {
+          "image": "/images/uploads/room-blue-wave.jpg",
+          "home_slideshow": true
+        },
+        {
+          "image": "/images/uploads/room-blue-wave-2.jpg",
+          "home_slideshow": true
+        }
       ],
       "room_caption": "Continuum I in a private residence",
       "featured_home": true,
