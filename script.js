@@ -358,7 +358,7 @@ function showShowDetail(n) {
     closeSheets(() => {
       go("contact");
       const f = $("#form");
-      f.subject.value = "Exhibition";
+      f.subject.value = `${s.title} Inquiry`;
       f.message.value = `Hi ${(ABOUT.artist_name || "").split("\n")[0] || "there"}, I'd like to know more about ${s.title}.`;
     });
   };
