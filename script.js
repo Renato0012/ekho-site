@@ -70,9 +70,7 @@ function mountSlideshow(container, photos, alt, labels) {
   function manual(delta) {
     clearInterval(container._slideTimer);
     container._slideTimer = null;
-    const next = Math.max(0, Math.min(imgs.length - 1, idx + delta));
-    if (next === idx) return;
-    show(next);
+    show((idx + delta + imgs.length) % imgs.length);
   }
   container.querySelector(".room-nav.prev").addEventListener("click", () => manual(-1));
   container.querySelector(".room-nav.next").addEventListener("click", () => manual(1));
@@ -251,11 +249,36 @@ function renderShows() {
   }).join("");
 }
 
+/* ---------- carousel height stabilizing ----------
+   Each card's text (title, dates, etc.) can be a different length, so
+   swapping which card is active can change the row's overall height —
+   which shifts the nav arrows out from under the user's cursor between
+   clicks. Measure the tallest card up front and lock the container to
+   that height so switching cards never reflows the page. Re-measured
+   on resize since text wrapping changes with viewport width. */
+function stabilizeCarouselHeight(container, items) {
+  if (items.length < 2) return;
+  function measure() {
+    items.forEach(item => { item.style.minHeight = ""; });
+    let maxH = 0;
+    items.forEach(item => {
+      const prevDisplay = item.style.display;
+      item.style.display = "grid";
+      maxH = Math.max(maxH, item.getBoundingClientRect().height);
+      item.style.display = prevDisplay;
+    });
+    items.forEach(item => { item.style.minHeight = maxH + "px"; });
+  }
+  measure();
+  addEventListener("resize", measure);
+}
+
 /* ---------- upcoming shows: one-at-a-time carousel (all breakpoints) ----------
    When there's more than one "Upcoming"/"On view" show, only one .feature
    is shown at a time with prev/next arrows over the photo, same pattern
    as the past-shows carousel below. With a single upcoming show, nothing
-   changes from before. */
+   changes from before. Prev/next loop around (never-ending) in both
+   directions. */
 function mountUpcomingCarousel() {
   const container = $("#upcoming-wrap");
   const items = [...container.querySelectorAll(".feature")];
@@ -266,13 +289,14 @@ function mountUpcomingCarousel() {
     items.forEach((item, ii) => item.classList.toggle("active", ii === idx));
   }
   show(0);
+  stabilizeCarouselHeight(container, items);
   container.onclick = e => {
     const prev = e.target.closest(".feature-nav.prev");
     const next = e.target.closest(".feature-nav.next");
     if (!prev && !next) return;
     e.preventDefault();
     e.stopPropagation();
-    show(prev ? Math.max(0, idx - 1) : Math.min(items.length - 1, idx + 1));
+    show((idx + (prev ? -1 : 1) + items.length) % items.length);
   };
 }
 

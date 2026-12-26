@@ -2,18 +2,13 @@
   "items": [
     {
       "title": "Innerbloom",
-      "photo": "/images/uploads/artwork-amber-turquoise.jpg",
+      "photo": "/images/uploads/artwork-wood-and-turquoise-wave.png",
       "dimensions": "13\" X 57\" X 1.5\"",
       "materials": "Wood, Aerosol, Acrylic, Clear lacquer",
       "year": "2026",
       "description": "Recovered wood carved into rounded geometric forms and layered with spray paint, acrylic, and various coats of matte and clear lacquer. The work explores the growth beyond who we already are, without diminishing the beauty of what we were.",
-      "room_photos": [
-        {
-          "image": "/images/uploads/room-amber-turquoise.jpg",
-          "home_slideshow": true
-        }
-      ],
-      "room_caption": "Innerbloom in a private residence",
+      "room_photos": [],
+      "room_caption": "",
       "featured_home": false,
       "hidden": false,
       "price": "$4,200"
@@ -180,7 +175,7 @@
     },
     {
       "title": "Dialogue",
-      "photo": "/images/uploads/placeholder-artwork-9.svg",
+      "photo": "/images/uploads/artwork-turquoise-framed.png",
       "dimensions": "16\" X 11\" X 2.5\"",
       "materials": "Wood, Aerosol, Clear lacquer",
       "year": "2026",
@@ -188,12 +183,24 @@
       "room_photos": [],
       "room_caption": "",
       "featured_home": false,
-      "hidden": true,
+      "hidden": false,
       "price": "$1,600"
     },
     {
-      "title": "Draft piece",
-      "photo": "/images/uploads/placeholder-artwork-10.svg",
+      "title": "Turquoise Framed",
+      "photo": "/images/uploads/artwork-turquoise-framed.png",
+      "dimensions": "",
+      "materials": "",
+      "year": "",
+      "description": "",
+      "room_photos": [],
+      "room_caption": "",
+      "featured_home": false,
+      "hidden": true
+    },
+    {
+      "title": "Wood and Turquoise Wave",
+      "photo": "/images/uploads/artwork-wood-and-turquoise-wave.png",
       "dimensions": "",
       "materials": "",
       "year": "",
@@ -205,19 +212,7 @@
     },
     {
       "title": "Draft piece",
-      "photo": "/images/uploads/placeholder-artwork-11.svg",
-      "dimensions": "",
-      "materials": "",
-      "year": "",
-      "description": "",
-      "room_photos": [],
-      "room_caption": "",
-      "featured_home": false,
-      "hidden": true
-    },
-    {
-      "title": "Draft piece",
-      "photo": "/images/uploads/placeholder-artwork-12.svg",
+      "photo": "",
       "dimensions": "",
       "materials": "",
       "year": "",
