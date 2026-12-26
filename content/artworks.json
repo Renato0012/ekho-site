@@ -1,30 +1,31 @@
 {
   "items": [
     {
-      "title": "Continuum IX",
+      "title": "Innerbloom",
       "photo": "/images/uploads/artwork-amber-turquoise.jpg",
-      "dimensions": "",
-      "materials": "",
-      "year": "",
-      "description": "",
+      "dimensions": "13\" X 57\" X 1.5\"",
+      "materials": "Wood, Aerosol, Acrylic, Clear lacquer",
+      "year": "2026",
+      "description": "Recovered wood carved into rounded geometric forms and layered with spray paint, acrylic, and various coats of matte and clear lacquer. The work explores the growth beyond who we already are, without diminishing the beauty of what we were.",
       "room_photos": [
         {
           "image": "/images/uploads/room-amber-turquoise.jpg",
           "home_slideshow": true
         }
       ],
-      "room_caption": "Continuum IX in a private residence",
+      "room_caption": "Innerbloom in a private residence",
       "featured_home": false,
-      "hidden": false
+      "hidden": false,
+      "price": "$4,200"
     },
     {
-      "title": "Continuum VIII",
+      "title": "Resonance",
       "photo": "/images/uploads/artwork-crimson-framed.jpg",
-      "dimensions": "24\" W × 4\" D × 24\" H",
-      "materials": "Reclaimed wood, acrylic, lacquer",
-      "year": "2025",
-      "price": "$3,800",
-      "description": "Set inside its own aluminum frame, like a window onto something still moving. The surface folds the way fabric does under pressure.",
+      "dimensions": "26\" X 26\" X 2\"",
+      "materials": "Wood, Aerosol, Acrylic, Clear lacquer",
+      "year": "2026",
+      "price": "$3,500",
+      "description": "Recovered wood carved into irregular geometric forms with flowing, wave-like surface. Various red tones and clear lacquer emphasize the movement across the sections. Resonance explores how our actions leave an impact that continues beyond us.",
       "room_photos": [
         {
           "image": "/images/uploads/room-red-framed.jpg",
@@ -35,72 +36,72 @@
           "home_slideshow": true
         }
       ],
-      "room_caption": "Continuum VIII in a private residence",
+      "room_caption": "Resonance in a private residence",
       "featured_home": true,
       "hidden": false
     },
     {
-      "title": "Continuum VII",
+      "title": "Order in chaos",
       "photo": "/images/uploads/artwork-black-horizon-v2.jpg",
-      "dimensions": "40\" W × 6\" D × 10\" H",
-      "materials": "Reclaimed wood, spray paint, lacquer",
-      "year": "2025",
-      "price": "$3,000",
-      "description": "A horizon line broken into shards and rebuilt flat. The darkest piece in the collection, read almost entirely by its own shadow.",
+      "dimensions": "12\" X 33.5\" X 2.5\"",
+      "materials": "Wood, Aerosol, Clear lacquer",
+      "year": "2026",
+      "price": "$3,200",
+      "description": "Irregular geometric forms carved from recovered wood and finished with layered paint and matte lacquer finish. Though fragmented and asymmetrical, the forms create a continuous rhythm within the wave like motion, finding harmony within apparent disorder.",
       "room_photos": [
         {
           "image": "/images/uploads/room-living-b.jpg",
           "home_slideshow": true
         }
       ],
-      "room_caption": "Continuum VII in a private residence",
+      "room_caption": "Order in chaos in a private residence",
       "featured_home": false,
       "hidden": false
     },
     {
-      "title": "Continuum VI",
+      "title": "Polarity I",
       "photo": "/images/uploads/artwork-black-fracture-v2.jpg",
-      "dimensions": "24\" W × 4\" D × 36\" H",
-      "materials": "Reclaimed wood, spray paint, lacquer",
-      "year": "2025",
-      "price": "$950",
-      "description": "A grid with something missing from its center. The absence is as deliberate as everything that surrounds it.",
+      "dimensions": "16\" X 11\" X 2\"",
+      "materials": "Wood, Aerosol, Clear lacquer",
+      "year": "2026",
+      "price": "$900",
+      "description": "Recovered wood carved, sanded, and shaped into this wave-like surface, surrounding and emphasizing the natural woods design which was not altered. Piece is then spray painted black and clear lacquer is applied. Paired with its white counterpart.",
       "room_photos": [
         {
           "image": "/images/uploads/room-living-a.jpg",
           "home_slideshow": true
         }
       ],
-      "room_caption": "Continuum VI in a private residence",
+      "room_caption": "Polarity I in a private residence",
       "featured_home": false,
       "hidden": false
     },
     {
-      "title": "Continuum V",
+      "title": "Polarity II",
       "photo": "/images/uploads/artwork-white-fracture.jpg",
-      "dimensions": "24\" W × 4\" D × 36\" H",
-      "materials": "Reclaimed wood, acrylic, lacquer",
-      "year": "2024",
-      "price": "$950",
-      "description": "The bone-white counterpart to Continuum VI. Where the dark grid hides its break, this one shows the fracture in full light.",
+      "dimensions": "16\" X 11\" X 2\"",
+      "materials": "Wood, Aerosol, Clear lacquer",
+      "year": "2026",
+      "price": "$900",
+      "description": "Recovered wood carved, sanded, and shaped into this wave-like surface, surrounding and emphasizing the natural woods design which was not altered. Piece is then spray painted white and clear lacquer is applied. Paired with its black counterpart.",
       "room_photos": [
         {
           "image": "/images/uploads/room-living-b.jpg",
           "home_slideshow": true
         }
       ],
-      "room_caption": "Continuum V in a private residence",
+      "room_caption": "Polarity II in a private residence",
       "featured_home": false,
       "hidden": false
     },
     {
-      "title": "Continuum IV",
+      "title": "As I am",
       "photo": "/images/uploads/artwork-white-and-wood.jpg",
-      "dimensions": "18\" W × 4\" D × 40\" H",
-      "materials": "Reclaimed wood, acrylic, lacquer",
-      "year": "2024",
-      "price": "$2,000",
-      "description": "A single uncarved strip of walnut runs through an otherwise bone-white grid, left raw on purpose, a reminder of what the material looked like before.",
+      "dimensions": "21\" X 9.5\" X 2\"",
+      "materials": "Wood, Aerosol, Clear lacquer",
+      "year": "2026",
+      "price": "$2,500",
+      "description": "Recovered wood carved and shaped into rounded square forms surrounding an exposed natural strip. Finished with spray paint, acrylic, and matte lacquer. The work reflect acceptance & the idea that growth doesn't require changing everything about ourselves.",
       "room_photos": [
         {
           "image": "/images/uploads/room-bone-walnut.jpg",
@@ -111,36 +112,36 @@
           "home_slideshow": true
         }
       ],
-      "room_caption": "Continuum IV in a private residence",
+      "room_caption": "As I am in a private residence",
       "featured_home": true,
       "hidden": false
     },
     {
-      "title": "Continuum III",
+      "title": "Residual",
       "photo": "/images/uploads/artwork-ember-totem.jpg",
-      "dimensions": "10\" W × 4\" D × 44\" H",
-      "materials": "Reclaimed wood, spray paint, lacquer",
-      "year": "2024",
-      "price": "$4,000",
-      "description": "Heat held in a column. Hand-carved facets in red, orange, and burnt gold, with a single raw edge left exposed at the top.",
+      "dimensions": "63\" X 14\" X 1.5\"",
+      "materials": "Wood, Acrylic, Aerosol, Clear lacquer",
+      "year": "2026",
+      "price": "$4,500",
+      "description": "Recovered wood carved and shaped into geometric forms, layered with spray paint and acrylic, then finished with various coats of clear lacquer. Natural traces of the wood remain visible, reflecting how certain things remain after transformation.",
       "room_photos": [
         {
           "image": "/images/uploads/room-red-column.jpg",
           "home_slideshow": true
         }
       ],
-      "room_caption": "Continuum III in a private residence",
+      "room_caption": "Residual in a private residence",
       "featured_home": true,
       "hidden": false
     },
     {
-      "title": "Continuum II",
+      "title": "Echo",
       "photo": "/images/uploads/artwork-violet-tower.jpg",
-      "dimensions": "14\" W × 4\" D × 44\" H",
-      "materials": "Reclaimed wood, acrylic, lacquer",
-      "year": "2023",
-      "price": "$3,500",
-      "description": "Dusk carved into a grid of twenty-four tiles. The second piece in the series, and the first to use color as current rather than surface.",
+      "dimensions": "35\" X 11\" X 2\"",
+      "materials": "Wood, Acrylic, Aerosol, Clear lacquer",
+      "year": "2026",
+      "price": "$3,200",
+      "description": "Recovered wood carved into rounded square forms with flowing, wave-like surfaces. Piece is then sanded, spray painted, applied purple acrylic tones, and finished with matte lacquer. Echo explores the impact we leave behind. What's your echo?",
       "room_photos": [
         {
           "image": "/images/uploads/room-purple-wave.jpg",
@@ -151,18 +152,18 @@
           "home_slideshow": true
         }
       ],
-      "room_caption": "Continuum II in a private residence",
+      "room_caption": "Echo in a private residence",
       "featured_home": false,
       "hidden": false
     },
     {
-      "title": "Continuum I",
+      "title": "Echo II",
       "photo": "/images/uploads/artwork-blue-tower.jpg",
-      "dimensions": "16\" W × 4\" D × 42\" H",
-      "materials": "Reclaimed wood, acrylic, lacquer",
-      "year": "2023",
-      "price": "$3,500",
-      "description": "The first piece in the Continuum series. Water remembered in wood, carved so the wave only reads when every tile is together.",
+      "dimensions": "32\" X 12\" X 2\"",
+      "materials": "Wood, Acrylic, Aerosol, Clear lacquer",
+      "year": "2026",
+      "price": "$3,200",
+      "description": "Recovered wood carved into rounded square forms with flowing, wave-like surfaces. Piece is then sanded, spray painted, applied blue acrylic tones, and finished with glossy clear lacquer. Echo II explores the impact we leave behind. What's your echo?",
       "room_photos": [
         {
           "image": "/images/uploads/room-blue-wave.jpg",
@@ -173,21 +174,22 @@
           "home_slideshow": true
         }
       ],
-      "room_caption": "Continuum I in a private residence",
+      "room_caption": "Echo II in a private residence",
       "featured_home": true,
       "hidden": false
     },
     {
-      "title": "Draft piece",
+      "title": "Dialogue",
       "photo": "/images/uploads/placeholder-artwork-9.svg",
-      "dimensions": "",
-      "materials": "",
-      "year": "",
-      "description": "",
+      "dimensions": "16\" X 11\" X 2.5\"",
+      "materials": "Wood, Aerosol, Clear lacquer",
+      "year": "2026",
+      "description": "Recovered wood is carved and shaped around naturally occurring forms, including an existing hole, which was preserved. Applied spray paint and acrylic contrast with the untouched wood, allowing nature and the artist to shape the work together.",
       "room_photos": [],
       "room_caption": "",
       "featured_home": false,
-      "hidden": true
+      "hidden": true,
+      "price": "$1,600"
     },
     {
       "title": "Draft piece",
