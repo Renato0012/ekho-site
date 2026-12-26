@@ -26,8 +26,10 @@ function stage(src, alt) {
    on the page (or re-mounting the same one) never fight over one.
    `labels` is optional: one {title, n} per photo (n = piece number for
    data-go="work-n"), used only by the home page's mixed-piece slideshow
-   so a visitor can see and open whichever piece is currently showing. */
-function mountSlideshow(container, photos, alt, labels) {
+   so a visitor can see and open whichever piece is currently showing.
+   `allowFullscreen` adds a button that opens the current photo set in
+   the shared full-screen viewer (see mountLightbox below). */
+function mountSlideshow(container, photos, alt, labels, allowFullscreen) {
   clearInterval(container._slideTimer);
   container._slideTimer = null;
   photos = (photos || []).filter(Boolean);
@@ -35,9 +37,15 @@ function mountSlideshow(container, photos, alt, labels) {
 
   const caption = i => (labels && labels[i])
     ? `<a class="slide-caption" href="#work-${labels[i].n}" data-go="work-${labels[i].n}">${esc(labels[i].title)}</a>` : "";
+  const expandIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>`;
+  const expandBtn = allowFullscreen
+    ? `<button type="button" class="fullscreen-btn" aria-label="View full screen">${expandIcon}</button>` : "";
 
   if (photos.length === 1) {
-    container.innerHTML = `<div class="stage"><img src="${esc(photos[0])}" alt="${esc(alt)}" loading="lazy">${caption(0)}</div>`;
+    container.innerHTML = `<div class="stage"><img src="${esc(photos[0])}" alt="${esc(alt)}" loading="lazy">${caption(0)}${expandBtn}</div>`;
+    if (allowFullscreen) {
+      container.querySelector(".fullscreen-btn").onclick = () => lightbox.open(photos, alt, 0);
+    }
     return;
   }
 
@@ -47,6 +55,7 @@ function mountSlideshow(container, photos, alt, labels) {
     <button type="button" class="room-nav prev" aria-label="Previous photo">${arrow}</button>
     <button type="button" class="room-nav next" aria-label="Next photo">${arrow}</button>
     ${caption(0)}
+    ${expandBtn}
   </div>`;
 
   const imgs = [...container.querySelectorAll(".room-slides img")];
@@ -75,7 +84,50 @@ function mountSlideshow(container, photos, alt, labels) {
   container.querySelector(".room-nav.prev").addEventListener("click", () => manual(-1));
   container.querySelector(".room-nav.next").addEventListener("click", () => manual(1));
   container._slideTimer = setInterval(tick, 3000);
+  if (allowFullscreen) {
+    container.querySelector(".fullscreen-btn").onclick = () => lightbox.open(photos, alt, idx);
+  }
 }
+
+/* ---------- fullscreen photo viewer ----------
+   One shared overlay reused by every slideshow that opts in (currently
+   piece detail pages). Opens on whichever photo was active, loops
+   prev/next like the slideshows do, closes on the X, backdrop click,
+   or Escape. */
+function mountLightbox() {
+  const el = $("#lightbox");
+  const imgEl = $("#lightbox-img");
+  let photos = [], alt = "", idx = 0;
+  function render() { imgEl.src = photos[idx]; imgEl.alt = alt; }
+  function open(list, altText, startIdx) {
+    photos = list; alt = altText; idx = startIdx || 0;
+    render();
+    el.classList.toggle("has-multiple", photos.length > 1);
+    el.classList.add("open");
+    el.setAttribute("aria-hidden", "false");
+    document.documentElement.classList.add("lightbox-locked");
+  }
+  function close() {
+    el.classList.remove("open");
+    el.setAttribute("aria-hidden", "true");
+    document.documentElement.classList.remove("lightbox-locked");
+  }
+  function step(delta) { idx = (idx + delta + photos.length) % photos.length; render(); }
+  $("#lightbox-close").onclick = close;
+  $("#lightbox-prev").onclick = () => step(-1);
+  $("#lightbox-next").onclick = () => step(1);
+  el.addEventListener("click", e => { if (e.target === el) close(); });
+  document.addEventListener("keydown", e => {
+    if (!el.classList.contains("open")) return;
+    if (e.key !== "Escape" && e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    e.stopImmediatePropagation();
+    if (e.key === "Escape") close();
+    else if (e.key === "ArrowLeft") step(-1);
+    else step(1);
+  });
+  return { open, close, isOpen: () => el.classList.contains("open") };
+}
+const lightbox = mountLightbox();
 
 async function getJSON(path) {
   const res = await fetch(path, { cache: "no-store" });
@@ -384,7 +436,7 @@ function showPiece(n, animate) {
   const p = ARTWORKS[n - 1];
   const roomPhotos = Array.isArray(p.room_photos) ? p.room_photos.map(rp => rp && rp.image).filter(Boolean) : [];
   const heroSlides = [p.photo, ...roomPhotos].filter(Boolean);
-  mountSlideshow($("#d-hero"), heroSlides, p.title);
+  mountSlideshow($("#d-hero"), heroSlides, p.title, undefined, true);
   $("#d-idx").textContent = String(n).padStart(2, "0") + " / " + String(ARTWORKS.length).padStart(2, "0");
   $("#d-title").textContent = p.title;
   $("#d-dim").textContent = p.dimensions || "";
@@ -492,12 +544,12 @@ $("#next").onclick = () => {
   $("#work").scrollTo({ top: 0, behavior: "smooth" });
 };
 document.addEventListener("keydown", e => {
-  if (!$("#work").classList.contains("open")) return;
+  if (!$("#work").classList.contains("open") || lightbox.isOpen()) return;
   if (e.key === "ArrowRight") $("#next").click();
   if (e.key === "ArrowLeft") $("#prev").click();
 });
 document.addEventListener("keydown", e => {
-  if (e.key === "Escape" && document.querySelector(".sheet.open")) closeSheets();
+  if (e.key === "Escape" && !lightbox.isOpen() && document.querySelector(".sheet.open")) closeSheets();
 });
 
 /* ---------- nav active state ---------- */
@@ -941,6 +993,11 @@ loadContent().catch(err => {
   const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
   if (reduce) return;
   let items = [], ticking = false;
+  // Cached, not read live in update(): on mobile, innerHeight fluctuates
+  // during scroll as the browser's address bar collapses/expands, which
+  // made the growth progress jump/glitch frame to frame. Only refresh it
+  // on a genuine (debounced) resize, not on every scroll tick.
+  let vh = innerHeight;
   function refresh() { items = [...document.querySelectorAll(".glimpse-row button")]; }
   function update() {
     // Below 600px the row is two columns with generous row-gap, so each
@@ -949,7 +1006,6 @@ loadContent().catch(err => {
     // modest to avoid pieces colliding.
     const narrow = innerWidth < 600;
     const MIN_SCALE = narrow ? 0.45 : 0.65, MAX_SCALE = narrow ? 1.0 : 1.25;
-    const vh = innerHeight;
     const start = vh, end = vh * 0.55;
     for (const el of items) {
       const r = el.getBoundingClientRect();
@@ -967,6 +1023,10 @@ loadContent().catch(err => {
   new MutationObserver(() => { refresh(); update(); }).observe($("#glimpse"), { childList: true });
   refresh();
   addEventListener("scroll", onScroll, { passive: true });
-  addEventListener("resize", onScroll);
+  let resizeTimer;
+  addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => { vh = innerHeight; update(); }, 150);
+  });
   update();
 })();

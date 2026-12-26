@@ -7,8 +7,13 @@
       "materials": "Wood, Aerosol, Acrylic, Clear lacquer",
       "year": "2026",
       "description": "Recovered wood carved into rounded geometric forms and layered with spray paint, acrylic, and various coats of matte and clear lacquer. The work explores the growth beyond who we already are, without diminishing the beauty of what we were.",
-      "room_photos": [],
-      "room_caption": "",
+      "room_photos": [
+        {
+          "image": "/images/uploads/room-amber-turquoise.jpg",
+          "home_slideshow": true
+        }
+      ],
+      "room_caption": "Innerbloom in a private residence",
       "featured_home": false,
       "hidden": false,
       "price": "$4,200"
