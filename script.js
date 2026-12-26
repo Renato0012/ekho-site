@@ -400,7 +400,7 @@ function showPiece(n, animate) {
     closeSheets(() => {
       go("contact");
       const f = $("#form");
-      f.subject.value = "Available work";
+      f.subject.value = `${p.title} Inquiry`;
       f.message.value = `Hi ${(ABOUT.artist_name || "").split("\n")[0] || "there"}, I'd like to know more about ${p.title}.`;
     });
   };

@@ -37,25 +37,20 @@
     },
     {
       "title": "Order in chaos",
-      "photo": "/images/uploads/artwork-black-horizon-v2.jpg",
+      "photo": "/images/uploads/artwork-order-in-chaos.png",
       "dimensions": "12\" X 33.5\" X 2.5\"",
       "materials": "Wood, Aerosol, Clear lacquer",
       "year": "2026",
       "price": "$3,200",
       "description": "Irregular geometric forms carved from recovered wood and finished with layered paint and matte lacquer finish. Though fragmented and asymmetrical, the forms create a continuous rhythm within the wave like motion, finding harmony within apparent disorder.",
-      "room_photos": [
-        {
-          "image": "/images/uploads/room-living-b.jpg",
-          "home_slideshow": true
-        }
-      ],
-      "room_caption": "Order in chaos in a private residence",
+      "room_photos": [],
+      "room_caption": "",
       "featured_home": false,
       "hidden": false
     },
     {
       "title": "Polarity I",
-      "photo": "/images/uploads/artwork-black-fracture-v2.jpg",
+      "photo": "/images/uploads/artwork-polarity-i.png",
       "dimensions": "16\" X 11\" X 2\"",
       "materials": "Wood, Aerosol, Clear lacquer",
       "year": "2026",
@@ -63,7 +58,7 @@
       "description": "Recovered wood carved, sanded, and shaped into this wave-like surface, surrounding and emphasizing the natural woods design which was not altered. Piece is then spray painted black and clear lacquer is applied. Paired with its white counterpart.",
       "room_photos": [
         {
-          "image": "/images/uploads/room-living-a.jpg",
+          "image": "/images/uploads/room-polarity-i.png",
           "home_slideshow": true
         }
       ],
@@ -73,7 +68,7 @@
     },
     {
       "title": "Polarity II",
-      "photo": "/images/uploads/artwork-white-fracture.jpg",
+      "photo": "/images/uploads/artwork-polarity-ii.png",
       "dimensions": "16\" X 11\" X 2\"",
       "materials": "Wood, Aerosol, Clear lacquer",
       "year": "2026",
@@ -81,7 +76,7 @@
       "description": "Recovered wood carved, sanded, and shaped into this wave-like surface, surrounding and emphasizing the natural woods design which was not altered. Piece is then spray painted white and clear lacquer is applied. Paired with its black counterpart.",
       "room_photos": [
         {
-          "image": "/images/uploads/room-living-b.jpg",
+          "image": "/images/uploads/room-polarity-ii.png",
           "home_slideshow": true
         }
       ],
@@ -180,8 +175,17 @@
       "materials": "Wood, Aerosol, Clear lacquer",
       "year": "2026",
       "description": "Recovered wood is carved and shaped around naturally occurring forms, including an existing hole, which was preserved. Applied spray paint and acrylic contrast with the untouched wood, allowing nature and the artist to shape the work together.",
-      "room_photos": [],
-      "room_caption": "",
+      "room_photos": [
+        {
+          "image": "/images/uploads/room-dialogue-1.png",
+          "home_slideshow": true
+        },
+        {
+          "image": "/images/uploads/room-dialogue-2.png",
+          "home_slideshow": true
+        }
+      ],
+      "room_caption": "Dialogue in a private residence",
       "featured_home": false,
       "hidden": false,
       "price": "$1,600"
